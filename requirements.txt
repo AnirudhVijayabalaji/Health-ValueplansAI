@@ -1,0 +1,12 @@
+# Pinned Python dependencies (Member 2 baseline)
+fastapi==0.163.2
+uvicorn==0.54.0
+pydantic==2.14.3
+pydantic-settings==2.16.3
+pymongo==4.20.3
+mongomock==4.3.0
+dnspython==2.9.2
+python-dotenv==1.2.4
+python-multipart==0.0.34
+httpx==0.28.1
+pytest==9.2.0
