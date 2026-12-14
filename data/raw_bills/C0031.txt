@@ -1,0 +1,8 @@
+Bill Number: OYQBKK4C
+Bill Date: 2026-12-01
+Vendor: Uber
+Employee ID: E008
+Amount: 4000
+Category: hotel
+GSTIN: SRCBPLJD84U8
+Items:

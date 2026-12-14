@@ -1,0 +1,8 @@
+Bill Number: H0Y4VPW2
+Bill Date: 2026-12-04
+Vendor: Smokers' Den
+Employee ID: E017
+Amount: 441
+Category: meal
+GSTIN: 
+Items:

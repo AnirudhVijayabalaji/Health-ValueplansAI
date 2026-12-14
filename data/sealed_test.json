@@ -1,0 +1,551 @@
+[
+  {
+    "claim_id": "C0073",
+    "employee_id": "E020",
+    "grade": "G3",
+    "trip_purpose": "Conference",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Taj Hotel",
+    "bill_date": "2026-12-04",
+    "bill_number": "70E3P15A",
+    "amount": 528,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: 70E3P15A\nBill Date: 2026-12-04\nVendor: Taj Hotel\nEmployee ID: E020\nAmount: 528\nCategory: meal\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0066",
+    "employee_id": "E013",
+    "grade": "G3",
+    "trip_purpose": "Conference",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Barista",
+    "bill_date": "2026-12-08",
+    "bill_number": "LM72JEYN",
+    "amount": 615,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: LM72JEYN\nBill Date: 2026-12-08\nVendor: Barista\nEmployee ID: E013\nAmount: 615\nCategory: meal\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0076",
+    "employee_id": "E014",
+    "grade": "G2",
+    "trip_purpose": "Client Meeting",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Uber",
+    "bill_date": "2026-12-06",
+    "bill_number": "K6HG0016",
+    "amount": 1347,
+    "category": "cab",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: K6HG0016\nBill Date: 2026-12-06\nVendor: Uber\nEmployee ID: E014\nAmount: 1347\nCategory: cab\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0097",
+    "employee_id": "E012",
+    "grade": "G2",
+    "trip_purpose": "Business",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Uber",
+    "bill_date": "2026-12-01",
+    "bill_number": "IQNF74T6",
+    "amount": 2084,
+    "category": "cab",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: IQNF74T6\nBill Date: 2026-12-01\nVendor: Uber\nEmployee ID: E012\nAmount: 2084\nCategory: cab\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0061",
+    "employee_id": "E016",
+    "grade": "G3",
+    "trip_purpose": "Business",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Smokers' Den",
+    "bill_date": "2026-12-01",
+    "bill_number": "C81JHUWB",
+    "amount": 3633,
+    "category": "hotel",
+    "gst_number": "88DJOIM2202M7Z3",
+    "items": [],
+    "raw_text": "Bill Number: C81JHUWB\nBill Date: 2026-12-01\nVendor: Smokers' Den\nEmployee ID: E016\nAmount: 3633\nCategory: hotel\nGSTIN: 88DJOIM2202M7Z3\nItems:"
+  },
+  {
+    "claim_id": "C0023",
+    "employee_id": "E001",
+    "grade": "G4",
+    "trip_purpose": "Business",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Ola",
+    "bill_date": "2026-12-07",
+    "bill_number": "EQBNHL1N",
+    "amount": null,
+    "category": "train",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: EQBNHL1N\nBill Date: 2026-12-07\nVendor: Ola\nEmployee ID: E001\nAmount: None\nCategory: train\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0058",
+    "employee_id": "E014",
+    "grade": "G3",
+    "trip_purpose": "Client Meeting",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "IRCTC",
+    "bill_date": "2026-12-01",
+    "bill_number": "VY8N1UTO",
+    "amount": 4842,
+    "category": "hotel",
+    "gst_number": "95XMDWL8406K6Z1",
+    "items": [],
+    "raw_text": "Bill Number: VY8N1UTO\nBill Date: 2026-12-01\nVendor: IRCTC\nEmployee ID: E014\nAmount: 4842\nCategory: hotel\nGSTIN: 95XMDWL8406K6Z1\nItems:"
+  },
+  {
+    "claim_id": "C0093",
+    "employee_id": "E020",
+    "grade": "G3",
+    "trip_purpose": "Conference",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Ola",
+    "bill_date": "2026-12-03",
+    "bill_number": "XYCUVFMH",
+    "amount": 2236,
+    "category": "cab",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: XYCUVFMH\nBill Date: 2026-12-03\nVendor: Ola\nEmployee ID: E020\nAmount: 2236\nCategory: cab\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0032",
+    "employee_id": "E009",
+    "grade": "G3",
+    "trip_purpose": "Conference",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "ITC",
+    "bill_date": "2026-12-09",
+    "bill_number": "X6GVWRDM",
+    "amount": 4000,
+    "category": "hotel",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: X6GVWRDM\nBill Date: 2026-12-09\nVendor: ITC\nEmployee ID: E009\nAmount: 4000\nCategory: hotel\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0001",
+    "employee_id": "E001",
+    "grade": "G1",
+    "trip_purpose": "Business",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Barista",
+    "bill_date": "2026-12-05",
+    "bill_number": "IFD0TVBD",
+    "amount": 460,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: IFD0TVBD\nBill Date: 2026-12-05\nVendor: Barista\nEmployee ID: E001\nAmount: 460\nCategory: meal\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0016",
+    "employee_id": "E001",
+    "grade": "G4",
+    "trip_purpose": "Training",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Barista",
+    "bill_date": "2026-12-05",
+    "bill_number": "IFD0TVBD",
+    "amount": 460,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: IFD0TVBD\nBill Date: 2026-12-05\nVendor: Barista\nEmployee ID: E001\nAmount: 460\nCategory: meal\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0075",
+    "employee_id": "E020",
+    "grade": "G1",
+    "trip_purpose": "Client Meeting",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "ITC",
+    "bill_date": "2026-12-03",
+    "bill_number": "KGTII4FQ",
+    "amount": 2149,
+    "category": "hotel",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: KGTII4FQ\nBill Date: 2026-12-03\nVendor: ITC\nEmployee ID: E020\nAmount: 2149\nCategory: hotel\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0020",
+    "employee_id": "E005",
+    "grade": "G4",
+    "trip_purpose": "Business",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Smokers' Den",
+    "bill_date": "2026-12-01",
+    "bill_number": "4FFYVNVQ",
+    "amount": 609,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: 4FFYVNVQ\nBill Date: 2026-12-01\nVendor: Smokers' Den\nEmployee ID: E005\nAmount: 609\nCategory: meal\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0072",
+    "employee_id": "E017",
+    "grade": "G2",
+    "trip_purpose": "Conference",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Smokers' Den",
+    "bill_date": "2026-12-07",
+    "bill_number": "N6Q7NC85",
+    "amount": 426,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: N6Q7NC85\nBill Date: 2026-12-07\nVendor: Smokers' Den\nEmployee ID: E017\nAmount: 426\nCategory: meal\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0055",
+    "employee_id": "E016",
+    "grade": "G3",
+    "trip_purpose": "Conference",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Ola",
+    "bill_date": "2026-12-06",
+    "bill_number": "T3G2QZW3",
+    "amount": 743,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: T3G2QZW3\nBill Date: 2026-12-06\nVendor: Ola\nEmployee ID: E016\nAmount: 743\nCategory: meal\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0042",
+    "employee_id": "E020",
+    "grade": "G1",
+    "trip_purpose": "Training",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "ITC",
+    "bill_date": "2026-12-01",
+    "bill_number": "CROYR6CC",
+    "amount": 1000,
+    "category": "alcohol",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: CROYR6CC\nBill Date: 2026-12-01\nVendor: ITC\nEmployee ID: E020\nAmount: 1000\nCategory: alcohol\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0065",
+    "employee_id": "E014",
+    "grade": "G2",
+    "trip_purpose": "Client Meeting",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Uber",
+    "bill_date": "2026-12-04",
+    "bill_number": "O1750CEH",
+    "amount": 960,
+    "category": "cab",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: O1750CEH\nBill Date: 2026-12-04\nVendor: Uber\nEmployee ID: E014\nAmount: 960\nCategory: cab\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0082",
+    "employee_id": "E016",
+    "grade": "G1",
+    "trip_purpose": "Business",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Ola",
+    "bill_date": "2026-12-01",
+    "bill_number": "7Q1DDPUS",
+    "amount": 3222,
+    "category": "hotel",
+    "gst_number": "76PIKHK0999S3Z6",
+    "items": [],
+    "raw_text": "Bill Number: 7Q1DDPUS\nBill Date: 2026-12-01\nVendor: Ola\nEmployee ID: E016\nAmount: 3222\nCategory: hotel\nGSTIN: 76PIKHK0999S3Z6\nItems:"
+  },
+  {
+    "claim_id": "C0040",
+    "employee_id": "E002",
+    "grade": "G1",
+    "trip_purpose": "Conference",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "ITC",
+    "bill_date": "2026-12-08",
+    "bill_number": "84DYT9MO",
+    "amount": 4000,
+    "category": "hotel",
+    "gst_number": "26UUPHZ9571A1Z5",
+    "items": [],
+    "raw_text": "Bill Number: 84DYT9MO\nBill Date: 2026-12-08\nVendor: ITC\nEmployee ID: E002\nAmount: 4000\nCategory: hotel\nGSTIN: 26UUPHZ9571A1Z5\nItems:"
+  },
+  {
+    "claim_id": "C0088",
+    "employee_id": "E018",
+    "grade": "G2",
+    "trip_purpose": "Client Meeting",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Uber",
+    "bill_date": "2026-12-03",
+    "bill_number": "G4W58RHN",
+    "amount": 1351,
+    "category": "cab",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: G4W58RHN\nBill Date: 2026-12-03\nVendor: Uber\nEmployee ID: E018\nAmount: 1351\nCategory: cab\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0070",
+    "employee_id": "E019",
+    "grade": "G3",
+    "trip_purpose": "Business",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Barista",
+    "bill_date": "2026-12-05",
+    "bill_number": "NH8RQ9NZ",
+    "amount": 593,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: NH8RQ9NZ\nBill Date: 2026-12-05\nVendor: Barista\nEmployee ID: E019\nAmount: 593\nCategory: meal\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0091",
+    "employee_id": "E012",
+    "grade": "G4",
+    "trip_purpose": "Conference",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Uber",
+    "bill_date": "2026-12-06",
+    "bill_number": "31YRUJOQ",
+    "amount": 2892,
+    "category": "hotel",
+    "gst_number": "16ZVMIH5187V1Z1",
+    "items": [],
+    "raw_text": "Bill Number: 31YRUJOQ\nBill Date: 2026-12-06\nVendor: Uber\nEmployee ID: E012\nAmount: 2892\nCategory: hotel\nGSTIN: 16ZVMIH5187V1Z1\nItems:"
+  },
+  {
+    "claim_id": "C0050",
+    "employee_id": "E002",
+    "grade": "G3",
+    "trip_purpose": "Business",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Taj Hotel",
+    "bill_date": "2026-12-02",
+    "bill_number": "UNJ48VFC",
+    "amount": 3500,
+    "category": "hotel",
+    "gst_number": "72ZXCRN0393Y4Z3",
+    "items": [
+      {
+        "desc": "Room",
+        "amt": 2000
+      },
+      {
+        "desc": "Food",
+        "amt": 1000
+      }
+    ],
+    "raw_text": "Bill Number: UNJ48VFC\nBill Date: 2026-12-02\nVendor: Taj Hotel\nEmployee ID: E002\nAmount: 3500\nCategory: hotel\nGSTIN: 72ZXCRN0393Y4Z3\nItems:\n  - Room: 2000\n  - Food: 1000"
+  },
+  {
+    "claim_id": "C0080",
+    "employee_id": "E011",
+    "grade": "G1",
+    "trip_purpose": "Client Meeting",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "ITC",
+    "bill_date": "2026-12-07",
+    "bill_number": "TCAGRP2U",
+    "amount": 600,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: TCAGRP2U\nBill Date: 2026-12-07\nVendor: ITC\nEmployee ID: E011\nAmount: 600\nCategory: meal\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0025",
+    "employee_id": "E019",
+    "grade": "G4",
+    "trip_purpose": "Client Meeting",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Barista",
+    "bill_date": "2026-12-04",
+    "bill_number": "CYWD14VE",
+    "amount": null,
+    "category": "alcohol",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: CYWD14VE\nBill Date: 2026-12-04\nVendor: Barista\nEmployee ID: E019\nAmount: None\nCategory: alcohol\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0099",
+    "employee_id": "E017",
+    "grade": "G3",
+    "trip_purpose": "Client Meeting",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Ola",
+    "bill_date": "2026-12-03",
+    "bill_number": "ZD76SZN9",
+    "amount": 3302,
+    "category": "hotel",
+    "gst_number": "78LGYDU1143D6Z3",
+    "items": [],
+    "raw_text": "Bill Number: ZD76SZN9\nBill Date: 2026-12-03\nVendor: Ola\nEmployee ID: E017\nAmount: 3302\nCategory: hotel\nGSTIN: 78LGYDU1143D6Z3\nItems:"
+  },
+  {
+    "claim_id": "C0030",
+    "employee_id": "E002",
+    "grade": "G2",
+    "trip_purpose": "Conference",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Smokers' Den",
+    "bill_date": "",
+    "bill_number": "8DIUOVW1",
+    "amount": 3890,
+    "category": "train",
+    "gst_number": "94HPLOB9076I2Z2",
+    "items": [],
+    "raw_text": "Bill Number: 8DIUOVW1\nBill Date: \nVendor: Smokers' Den\nEmployee ID: E002\nAmount: 3890\nCategory: train\nGSTIN: 94HPLOB9076I2Z2\nItems:"
+  },
+  {
+    "claim_id": "C0017",
+    "employee_id": "E002",
+    "grade": "G3",
+    "trip_purpose": "Client Meeting",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Ola",
+    "bill_date": "2026-12-07",
+    "bill_number": "D4V30T9N",
+    "amount": 671,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: D4V30T9N\nBill Date: 2026-12-07\nVendor: Ola\nEmployee ID: E002\nAmount: 671\nCategory: meal\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0068",
+    "employee_id": "E012",
+    "grade": "G4",
+    "trip_purpose": "Conference",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Ola",
+    "bill_date": "2026-12-05",
+    "bill_number": "5AUD9K9T",
+    "amount": 878,
+    "category": "cab",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: 5AUD9K9T\nBill Date: 2026-12-05\nVendor: Ola\nEmployee ID: E012\nAmount: 878\nCategory: cab\nGSTIN: \nItems:"
+  },
+  {
+    "claim_id": "C0060",
+    "employee_id": "E020",
+    "grade": "G4",
+    "trip_purpose": "Client Meeting",
+    "travel_dates": [
+      "2026-12-01",
+      "2026-12-10"
+    ],
+    "vendor": "Barista",
+    "bill_date": "2026-12-09",
+    "bill_number": "M52XG8P6",
+    "amount": 387,
+    "category": "meal",
+    "gst_number": "",
+    "items": [],
+    "raw_text": "Bill Number: M52XG8P6\nBill Date: 2026-12-09\nVendor: Barista\nEmployee ID: E020\nAmount: 387\nCategory: meal\nGSTIN: \nItems:"
+  }
+]

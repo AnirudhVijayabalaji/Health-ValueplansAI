@@ -1,0 +1,8 @@
+Bill Number: X2X18HAF
+Bill Date: 2026-12-04
+Vendor: Taj Hotel
+Employee ID: E016
+Amount: None
+Category: cab
+GSTIN: 23OFSTE6718J1Z4
+Items:

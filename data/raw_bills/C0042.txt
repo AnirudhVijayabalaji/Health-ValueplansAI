@@ -1,0 +1,8 @@
+Bill Number: CROYR6CC
+Bill Date: 2026-12-01
+Vendor: ITC
+Employee ID: E020
+Amount: 1000
+Category: alcohol
+GSTIN: 
+Items:

@@ -1,0 +1,8 @@
+Bill Number: 8S2ZGE2J
+Bill Date: 2026-12-08
+Vendor: Uber
+Employee ID: E015
+Amount: 593
+Category: meal
+GSTIN: 
+Items:

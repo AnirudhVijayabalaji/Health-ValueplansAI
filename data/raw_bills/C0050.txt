@@ -1,0 +1,10 @@
+Bill Number: UNJ48VFC
+Bill Date: 2026-12-02
+Vendor: Taj Hotel
+Employee ID: E002
+Amount: 3500
+Category: hotel
+GSTIN: 72ZXCRN0393Y4Z3
+Items:
+  - Room: 2000
+  - Food: 1000

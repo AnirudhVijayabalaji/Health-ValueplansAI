@@ -1,0 +1,8 @@
+Bill Number: IIDLRYE8
+Bill Date: 2026-12-09
+Vendor: Ola
+Employee ID: E017
+Amount: 318
+Category: meal
+GSTIN: 
+Items:

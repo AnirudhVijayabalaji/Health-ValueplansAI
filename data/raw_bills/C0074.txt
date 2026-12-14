@@ -1,0 +1,8 @@
+Bill Number: OIH5CSK3
+Bill Date: 2026-12-01
+Vendor: Barista
+Employee ID: E018
+Amount: 476
+Category: meal
+GSTIN: 
+Items:

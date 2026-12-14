@@ -1,0 +1,8 @@
+Bill Number: 181ACJBC
+Bill Date: 2026-12-03
+Vendor: IRCTC
+Employee ID: E017
+Amount: 2635
+Category: hotel
+GSTIN: 94SSWBC4463X3Z1
+Items:

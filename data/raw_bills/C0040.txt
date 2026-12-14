@@ -1,0 +1,8 @@
+Bill Number: 84DYT9MO
+Bill Date: 2026-12-08
+Vendor: ITC
+Employee ID: E002
+Amount: 4000
+Category: hotel
+GSTIN: 26UUPHZ9571A1Z5
+Items:

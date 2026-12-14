@@ -1,0 +1,8 @@
+Bill Number: NB74X2EK
+Bill Date: 2026-12-02
+Vendor: ITC
+Employee ID: E015
+Amount: 324
+Category: meal
+GSTIN: 
+Items:

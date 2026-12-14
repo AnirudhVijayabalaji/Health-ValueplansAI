@@ -1,0 +1,10 @@
+Bill Number: BH811KER
+Bill Date: 2026-12-10
+Vendor: ITC
+Employee ID: E010
+Amount: 3500
+Category: hotel
+GSTIN: 31AXWOO7410K8Z5
+Items:
+  - Room: 2000
+  - Food: 1000

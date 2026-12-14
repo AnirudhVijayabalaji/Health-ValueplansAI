@@ -1,0 +1,8 @@
+Bill Number: WYZX4W6X
+Bill Date: 2026-12-04
+Vendor: Random Taxi
+Employee ID: E008
+Amount: 900
+Category: cab
+GSTIN: 
+Items:

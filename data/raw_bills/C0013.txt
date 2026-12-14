@@ -1,0 +1,8 @@
+Bill Number: SJ6BW3BM
+Bill Date: 2026-12-05
+Vendor: Uber
+Employee ID: E999
+Amount: 250
+Category: meal
+GSTIN: 
+Items:

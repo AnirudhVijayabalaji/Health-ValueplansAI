@@ -1,0 +1,8 @@
+Bill Number: U3493WXA
+Bill Date: 2026-12-05
+Vendor: Smokers' Den
+Employee ID: E012
+Amount: 1000
+Category: alcohol
+GSTIN: 
+Items:

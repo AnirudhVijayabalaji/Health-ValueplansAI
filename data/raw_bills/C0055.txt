@@ -1,0 +1,8 @@
+Bill Number: T3G2QZW3
+Bill Date: 2026-12-06
+Vendor: Ola
+Employee ID: E016
+Amount: 743
+Category: meal
+GSTIN: 
+Items:

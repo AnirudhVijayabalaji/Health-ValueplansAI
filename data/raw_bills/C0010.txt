@@ -1,0 +1,8 @@
+Bill Number: HC0CLBR7
+Bill Date: 2026-12-05
+Vendor: Uber
+Employee ID: E010
+Amount: 379
+Category: meal
+GSTIN: 
+Items:

@@ -1,0 +1,8 @@
+Bill Number: BIKCIDKW
+Bill Date: 2026-12-02
+Vendor: Barista
+Employee ID: E003
+Amount: 462
+Category: meal
+GSTIN: 
+Items:

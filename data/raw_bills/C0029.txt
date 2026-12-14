@@ -1,0 +1,8 @@
+Bill Number: MKZEBBK7
+Bill Date: 
+Vendor: Taj Hotel
+Employee ID: E010
+Amount: 6366
+Category: tobacco
+GSTIN: 72WOMLE0948M2Z9
+Items:

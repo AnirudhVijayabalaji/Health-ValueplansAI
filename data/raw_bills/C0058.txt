@@ -1,0 +1,8 @@
+Bill Number: VY8N1UTO
+Bill Date: 2026-12-01
+Vendor: IRCTC
+Employee ID: E014
+Amount: 4842
+Category: hotel
+GSTIN: 95XMDWL8406K6Z1
+Items:

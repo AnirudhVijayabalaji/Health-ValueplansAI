@@ -1,0 +1,8 @@
+Bill Number: 31YRUJOQ
+Bill Date: 2026-12-06
+Vendor: Uber
+Employee ID: E012
+Amount: 2892
+Category: hotel
+GSTIN: 16ZVMIH5187V1Z1
+Items:

@@ -1,0 +1,10 @@
+Bill Number: 2VMCQBNK
+Bill Date: 2026-12-05
+Vendor: ITC
+Employee ID: E015
+Amount: 3500
+Category: hotel
+GSTIN: 62CQBSZ5639M6Z9
+Items:
+  - Room: 2000
+  - Food: 1000

@@ -1,0 +1,8 @@
+Bill Number: SWRPBJEK
+Bill Date: 2026-12-04
+Vendor: Ola
+Employee ID: E018
+Amount: 4000
+Category: hotel
+GSTIN: ITN7S55J2O7S3K
+Items:

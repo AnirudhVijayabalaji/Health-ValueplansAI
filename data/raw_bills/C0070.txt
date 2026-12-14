@@ -1,0 +1,8 @@
+Bill Number: NH8RQ9NZ
+Bill Date: 2026-12-05
+Vendor: Barista
+Employee ID: E019
+Amount: 593
+Category: meal
+GSTIN: 
+Items:

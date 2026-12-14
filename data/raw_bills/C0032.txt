@@ -1,0 +1,8 @@
+Bill Number: X6GVWRDM
+Bill Date: 2026-12-09
+Vendor: ITC
+Employee ID: E009
+Amount: 4000
+Category: hotel
+GSTIN: 
+Items:

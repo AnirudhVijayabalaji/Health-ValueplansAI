@@ -1,0 +1,8 @@
+Bill Number: JRNY2047
+Bill Date: 2026-12-04
+Vendor: ITC
+Employee ID: E013
+Amount: None
+Category: alcohol
+GSTIN: 
+Items:

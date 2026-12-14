@@ -1,0 +1,8 @@
+Bill Number: RL1N759I
+Bill Date: 2026-12-09
+Vendor: ITC
+Employee ID: E010
+Amount: 4000
+Category: hotel
+GSTIN: D6AF58C2JWOCLY
+Items:

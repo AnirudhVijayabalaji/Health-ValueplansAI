@@ -1,0 +1,8 @@
+Bill Number: AHUKWQVR
+Bill Date: 2026-12-08
+Vendor: IRCTC
+Employee ID: E012
+Amount: 571
+Category: meal
+GSTIN: 
+Items:

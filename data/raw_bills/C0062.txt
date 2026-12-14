@@ -1,0 +1,8 @@
+Bill Number: RSRLA8S8
+Bill Date: 2026-12-03
+Vendor: Ola
+Employee ID: E011
+Amount: 1667
+Category: cab
+GSTIN: 
+Items:

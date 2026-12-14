@@ -1,0 +1,8 @@
+Bill Number: LM72JEYN
+Bill Date: 2026-12-08
+Vendor: Barista
+Employee ID: E013
+Amount: 615
+Category: meal
+GSTIN: 
+Items:

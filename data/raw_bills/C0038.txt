@@ -1,0 +1,8 @@
+Bill Number: 2QC1IYYO
+Bill Date: 2026-12-06
+Vendor: Random Taxi
+Employee ID: E009
+Amount: 900
+Category: cab
+GSTIN: 
+Items:

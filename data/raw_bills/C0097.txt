@@ -1,0 +1,8 @@
+Bill Number: IQNF74T6
+Bill Date: 2026-12-01
+Vendor: Uber
+Employee ID: E012
+Amount: 2084
+Category: cab
+GSTIN: 
+Items:

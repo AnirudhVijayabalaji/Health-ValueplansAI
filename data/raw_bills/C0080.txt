@@ -1,0 +1,8 @@
+Bill Number: TCAGRP2U
+Bill Date: 2026-12-07
+Vendor: ITC
+Employee ID: E011
+Amount: 600
+Category: meal
+GSTIN: 
+Items:

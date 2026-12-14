@@ -1,0 +1,8 @@
+Bill Number: C81JHUWB
+Bill Date: 2026-12-01
+Vendor: Smokers' Den
+Employee ID: E016
+Amount: 3633
+Category: hotel
+GSTIN: 88DJOIM2202M7Z3
+Items:

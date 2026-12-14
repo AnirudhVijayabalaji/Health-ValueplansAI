@@ -1,0 +1,8 @@
+Bill Number: M52XG8P6
+Bill Date: 2026-12-09
+Vendor: Barista
+Employee ID: E020
+Amount: 387
+Category: meal
+GSTIN: 
+Items:

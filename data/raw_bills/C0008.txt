@@ -1,0 +1,8 @@
+Bill Number: E7UR23GD
+Bill Date: 2026-12-09
+Vendor: Uber
+Employee ID: E008
+Amount: 566
+Category: meal
+GSTIN: 
+Items:

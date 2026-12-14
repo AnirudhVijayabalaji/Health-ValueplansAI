@@ -1,0 +1,8 @@
+Bill Number: CYWD14VE
+Bill Date: 2026-12-04
+Vendor: Barista
+Employee ID: E019
+Amount: None
+Category: alcohol
+GSTIN: 
+Items:

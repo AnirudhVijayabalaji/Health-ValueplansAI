@@ -1,0 +1,8 @@
+Bill Number: O1750CEH
+Bill Date: 2026-12-04
+Vendor: Uber
+Employee ID: E014
+Amount: 960
+Category: cab
+GSTIN: 
+Items:

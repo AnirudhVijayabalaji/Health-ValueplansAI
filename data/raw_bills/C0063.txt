@@ -1,0 +1,8 @@
+Bill Number: CS1K9YE9
+Bill Date: 2026-12-05
+Vendor: IRCTC
+Employee ID: E020
+Amount: 2671
+Category: hotel
+GSTIN: 48YIKQV5554S8Z0
+Items:

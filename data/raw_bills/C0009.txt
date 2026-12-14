@@ -1,0 +1,8 @@
+Bill Number: 5C34DXTA
+Bill Date: 2026-12-04
+Vendor: ITC
+Employee ID: E009
+Amount: 688
+Category: meal
+GSTIN: 
+Items:

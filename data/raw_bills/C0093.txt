@@ -1,0 +1,8 @@
+Bill Number: XYCUVFMH
+Bill Date: 2026-12-03
+Vendor: Ola
+Employee ID: E020
+Amount: 2236
+Category: cab
+GSTIN: 
+Items:

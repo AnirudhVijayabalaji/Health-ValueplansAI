@@ -1,0 +1,8 @@
+Bill Number: G4W58RHN
+Bill Date: 2026-12-03
+Vendor: Uber
+Employee ID: E018
+Amount: 1351
+Category: cab
+GSTIN: 
+Items:

@@ -1,0 +1,8 @@
+Bill Number: B0S0R2SD
+Bill Date: 2026-12-05
+Vendor: Uber
+Employee ID: E008
+Amount: 1000
+Category: alcohol
+GSTIN: 
+Items:

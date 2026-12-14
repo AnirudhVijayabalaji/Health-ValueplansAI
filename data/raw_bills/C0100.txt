@@ -1,0 +1,8 @@
+Bill Number: D3KZVH4F
+Bill Date: 2026-12-02
+Vendor: Taj Hotel
+Employee ID: E012
+Amount: 331
+Category: meal
+GSTIN: 
+Items:

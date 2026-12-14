@@ -1,0 +1,8 @@
+Bill Number: PYZR6QCE
+Bill Date: 2026-12-09
+Vendor: Ola
+Employee ID: E012
+Amount: 1087
+Category: cab
+GSTIN: 
+Items:

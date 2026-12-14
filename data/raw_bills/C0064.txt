@@ -1,0 +1,8 @@
+Bill Number: L65WVJX8
+Bill Date: 2026-12-10
+Vendor: ITC
+Employee ID: E014
+Amount: 3195
+Category: hotel
+GSTIN: 12MNSUJ8257G8Z5
+Items:

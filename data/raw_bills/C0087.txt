@@ -1,0 +1,8 @@
+Bill Number: NZH13CD5
+Bill Date: 2026-12-07
+Vendor: IRCTC
+Employee ID: E020
+Amount: 3376
+Category: hotel
+GSTIN: 72DDHES5413F9Z2
+Items:

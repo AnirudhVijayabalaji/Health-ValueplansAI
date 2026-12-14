@@ -1,0 +1,8 @@
+Bill Number: TL9TQVDZ
+Bill Date: 2026-12-10
+Vendor: IRCTC
+Employee ID: E003
+Amount: 1000
+Category: alcohol
+GSTIN: 
+Items:

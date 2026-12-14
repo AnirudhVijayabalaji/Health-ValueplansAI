@@ -1,0 +1,8 @@
+Bill Number: ZD76SZN9
+Bill Date: 2026-12-03
+Vendor: Ola
+Employee ID: E017
+Amount: 3302
+Category: hotel
+GSTIN: 78LGYDU1143D6Z3
+Items:

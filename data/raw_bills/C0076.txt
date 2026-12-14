@@ -1,0 +1,8 @@
+Bill Number: K6HG0016
+Bill Date: 2026-12-06
+Vendor: Uber
+Employee ID: E014
+Amount: 1347
+Category: cab
+GSTIN: 
+Items:

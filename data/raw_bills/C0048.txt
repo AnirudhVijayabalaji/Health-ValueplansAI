@@ -1,0 +1,10 @@
+Bill Number: VSOLMLGS
+Bill Date: 2026-12-07
+Vendor: Uber
+Employee ID: E003
+Amount: 3500
+Category: hotel
+GSTIN: 90YQMOP6869K6Z2
+Items:
+  - Room: 2000
+  - Food: 1000

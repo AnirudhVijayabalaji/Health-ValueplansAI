@@ -1,0 +1,8 @@
+Bill Number: POP8MGYN
+Bill Date: 2026-12-06
+Vendor: Smokers' Den
+Employee ID: E012
+Amount: 2323
+Category: hotel
+GSTIN: 
+Items:

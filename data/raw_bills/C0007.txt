@@ -1,0 +1,8 @@
+Bill Number: PHT0HL9X
+Bill Date: 2026-12-10
+Vendor: IRCTC
+Employee ID: E007
+Amount: 471
+Category: meal
+GSTIN: 
+Items:

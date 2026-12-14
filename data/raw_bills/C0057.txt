@@ -1,0 +1,8 @@
+Bill Number: CXLVPYMB
+Bill Date: 2026-12-02
+Vendor: Taj Hotel
+Employee ID: E013
+Amount: 420
+Category: meal
+GSTIN: 
+Items:

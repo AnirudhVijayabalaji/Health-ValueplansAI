@@ -1,0 +1,8 @@
+Bill Number: CXAPRPN6
+Bill Date: 
+Vendor: Barista
+Employee ID: E002
+Amount: 5994
+Category: train
+GSTIN: 08J3TRP0
+Items:

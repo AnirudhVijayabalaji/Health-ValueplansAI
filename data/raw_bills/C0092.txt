@@ -1,0 +1,8 @@
+Bill Number: PA8HYEXF
+Bill Date: 2026-12-03
+Vendor: Smokers' Den
+Employee ID: E013
+Amount: 3063
+Category: hotel
+GSTIN: 23RASVZ4103X2Z5
+Items:

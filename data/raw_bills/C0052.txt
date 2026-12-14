@@ -1,0 +1,8 @@
+Bill Number: 2EJX5TD4
+Bill Date: 2026-12-04
+Vendor: Ola
+Employee ID: E011
+Amount: 1311
+Category: cab
+GSTIN: 
+Items:

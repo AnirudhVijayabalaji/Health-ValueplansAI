@@ -1,0 +1,8 @@
+Bill Number: TVZKHIUI
+Bill Date: 2026-12-05
+Vendor: Uber
+Employee ID: E016
+Amount: 1981
+Category: cab
+GSTIN: 
+Items:

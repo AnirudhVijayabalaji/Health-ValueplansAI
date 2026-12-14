@@ -1,0 +1,8 @@
+Bill Number: DD03UVUL
+Bill Date: 2026-12-02
+Vendor: Ola
+Employee ID: E005
+Amount: 1000
+Category: alcohol
+GSTIN: 
+Items:

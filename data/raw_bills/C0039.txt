@@ -1,0 +1,8 @@
+Bill Number: EN0JNWNY
+Bill Date: 2026-12-09
+Vendor: Taj Hotel
+Employee ID: E003
+Amount: 4000
+Category: hotel
+GSTIN: 88LRTYK7140P7Z4
+Items:

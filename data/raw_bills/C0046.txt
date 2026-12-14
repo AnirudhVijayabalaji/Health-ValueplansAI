@@ -1,0 +1,10 @@
+Bill Number: MNZ1UDBF
+Bill Date: 2026-12-08
+Vendor: ITC
+Employee ID: E017
+Amount: 3500
+Category: hotel
+GSTIN: 96RHRML2714J8Z8
+Items:
+  - Room: 2000
+  - Food: 1000

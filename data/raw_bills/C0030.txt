@@ -1,0 +1,8 @@
+Bill Number: 8DIUOVW1
+Bill Date: 
+Vendor: Smokers' Den
+Employee ID: E002
+Amount: 3890
+Category: train
+GSTIN: 94HPLOB9076I2Z2
+Items:

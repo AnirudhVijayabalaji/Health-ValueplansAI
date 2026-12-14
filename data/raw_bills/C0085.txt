@@ -1,0 +1,8 @@
+Bill Number: B9YO18PA
+Bill Date: 2026-12-10
+Vendor: Uber
+Employee ID: E016
+Amount: 1432
+Category: cab
+GSTIN: 
+Items:

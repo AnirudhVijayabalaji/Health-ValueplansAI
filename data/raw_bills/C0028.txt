@@ -1,0 +1,8 @@
+Bill Number: HYLURTP0
+Bill Date: 
+Vendor: Ola
+Employee ID: E016
+Amount: 3082
+Category: hotel
+GSTIN: 45HGDFD5712P9Z9
+Items:

@@ -1,0 +1,8 @@
+Bill Number: KQ1UYMRL
+Bill Date: 
+Vendor: Smokers' Den
+Employee ID: E009
+Amount: 1937
+Category: train
+GSTIN: 2M5ZJA8DZR1Y
+Items:

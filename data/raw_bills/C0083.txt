@@ -1,0 +1,8 @@
+Bill Number: RCPPRCJI
+Bill Date: 2026-12-05
+Vendor: Taj Hotel
+Employee ID: E016
+Amount: 2981
+Category: hotel
+GSTIN: 60IZZHS4523Z6Z1
+Items:

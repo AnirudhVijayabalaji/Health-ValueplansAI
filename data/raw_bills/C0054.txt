@@ -1,0 +1,8 @@
+Bill Number: 4RTWUZKA
+Bill Date: 2026-12-02
+Vendor: Ola
+Employee ID: E016
+Amount: 675
+Category: meal
+GSTIN: 
+Items:

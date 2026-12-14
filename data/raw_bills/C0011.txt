@@ -1,0 +1,8 @@
+Bill Number: C5O7UUBC
+Bill Date: 2026-12-05
+Vendor: Ola
+Employee ID: E999
+Amount: 250
+Category: meal
+GSTIN: 
+Items:

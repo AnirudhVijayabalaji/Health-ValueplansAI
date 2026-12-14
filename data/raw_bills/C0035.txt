@@ -1,0 +1,8 @@
+Bill Number: 5BCW790P
+Bill Date: 2026-12-08
+Vendor: Barista
+Employee ID: E018
+Amount: 4000
+Category: hotel
+GSTIN: C5WI6FQJ
+Items:

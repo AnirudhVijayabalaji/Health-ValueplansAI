@@ -1,0 +1,8 @@
+Bill Number: 6246HID2
+Bill Date: 2026-12-05
+Vendor: Taj Hotel
+Employee ID: E999
+Amount: 250
+Category: meal
+GSTIN: 
+Items:

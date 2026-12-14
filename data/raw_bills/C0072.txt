@@ -1,0 +1,8 @@
+Bill Number: N6Q7NC85
+Bill Date: 2026-12-07
+Vendor: Smokers' Den
+Employee ID: E017
+Amount: 426
+Category: meal
+GSTIN: 
+Items:

@@ -1,0 +1,8 @@
+Bill Number: UU4YTN02
+Bill Date: 2026-12-03
+Vendor: Taj Hotel
+Employee ID: E016
+Amount: 3768
+Category: hotel
+GSTIN: 91EPJUH2023Z3Z6
+Items:

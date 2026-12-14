@@ -1,0 +1,8 @@
+Bill Number: JI18K0AX
+Bill Date: 2026-12-01
+Vendor: Uber
+Employee ID: E012
+Amount: 827
+Category: cab
+GSTIN: 
+Items:

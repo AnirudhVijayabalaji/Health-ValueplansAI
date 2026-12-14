@@ -1,0 +1,152 @@
+[
+  {
+    "claim_id": "C0073",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0066",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0076",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0097",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0061",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0023",
+    "decision": "needs_more_info",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0058",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0093",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0032",
+    "decision": "reject",
+    "rule_number": "R8"
+  },
+  {
+    "claim_id": "C0001",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0016",
+    "decision": "reject",
+    "rule_number": "R2"
+  },
+  {
+    "claim_id": "C0075",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0020",
+    "decision": "reject",
+    "rule_number": "R2"
+  },
+  {
+    "claim_id": "C0072",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0055",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0042",
+    "decision": "reject",
+    "rule_number": "R4"
+  },
+  {
+    "claim_id": "C0065",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0082",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0040",
+    "decision": "reject",
+    "rule_number": "R6"
+  },
+  {
+    "claim_id": "C0088",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0070",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0091",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0050",
+    "decision": "reject",
+    "rule_number": "R10"
+  },
+  {
+    "claim_id": "C0080",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0025",
+    "decision": "needs_more_info",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0099",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0030",
+    "decision": "needs_more_info",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0017",
+    "decision": "reject",
+    "rule_number": "R2"
+  },
+  {
+    "claim_id": "C0068",
+    "decision": "approve",
+    "rule_number": "R1"
+  },
+  {
+    "claim_id": "C0060",
+    "decision": "approve",
+    "rule_number": "R1"
+  }
+]

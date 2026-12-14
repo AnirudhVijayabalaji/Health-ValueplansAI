@@ -1,0 +1,8 @@
+Bill Number: 2OC6UZHR
+Bill Date: 2026-12-01
+Vendor: Uber
+Employee ID: E004
+Amount: 610
+Category: meal
+GSTIN: 
+Items:

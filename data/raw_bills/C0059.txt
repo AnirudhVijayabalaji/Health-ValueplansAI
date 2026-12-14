@@ -1,0 +1,8 @@
+Bill Number: Z7W2SEHE
+Bill Date: 2026-12-03
+Vendor: Smokers' Den
+Employee ID: E012
+Amount: 462
+Category: meal
+GSTIN: 
+Items:

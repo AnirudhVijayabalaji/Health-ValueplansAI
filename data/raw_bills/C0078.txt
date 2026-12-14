@@ -1,0 +1,8 @@
+Bill Number: GZR7TXCB
+Bill Date: 2026-12-06
+Vendor: Barista
+Employee ID: E011
+Amount: 572
+Category: meal
+GSTIN: 
+Items:

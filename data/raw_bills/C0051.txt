@@ -1,0 +1,8 @@
+Bill Number: ST0SX5WV
+Bill Date: 2026-12-02
+Vendor: Taj Hotel
+Employee ID: E018
+Amount: 5081
+Category: hotel
+GSTIN: 69TLNIV4839O5Z6
+Items:

@@ -1,0 +1,8 @@
+Bill Number: PZLK3E4X
+Bill Date: 2026-12-02
+Vendor: Ola
+Employee ID: E017
+Amount: 2010
+Category: cab
+GSTIN: 
+Items:

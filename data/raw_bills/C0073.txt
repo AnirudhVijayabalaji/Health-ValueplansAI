@@ -1,0 +1,8 @@
+Bill Number: 70E3P15A
+Bill Date: 2026-12-04
+Vendor: Taj Hotel
+Employee ID: E020
+Amount: 528
+Category: meal
+GSTIN: 
+Items:

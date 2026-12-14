@@ -1,0 +1,8 @@
+Bill Number: 7Q1DDPUS
+Bill Date: 2026-12-01
+Vendor: Ola
+Employee ID: E016
+Amount: 3222
+Category: hotel
+GSTIN: 76PIKHK0999S3Z6
+Items:

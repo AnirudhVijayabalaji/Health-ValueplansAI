@@ -1,0 +1,8 @@
+Bill Number: D4V30T9N
+Bill Date: 2026-12-07
+Vendor: Ola
+Employee ID: E002
+Amount: 671
+Category: meal
+GSTIN: 
+Items:

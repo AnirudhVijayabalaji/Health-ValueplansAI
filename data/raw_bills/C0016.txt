@@ -1,0 +1,8 @@
+Bill Number: IFD0TVBD
+Bill Date: 2026-12-05
+Vendor: Barista
+Employee ID: E001
+Amount: 460
+Category: meal
+GSTIN: 
+Items:
