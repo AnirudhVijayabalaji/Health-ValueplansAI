@@ -1,40 +1,24 @@
-# Health-ValueplansAI Reimbursement Policy v1
+# Corporate Travel & Expense Policy (v1.0)
 
-## R1. Mandatory Bill Fields
-1. Each claim must include: employee ID, grade, trip purpose, travel dates, vendor, bill date, bill number, amount, category, and GSTIN (if applicable).
+## Rule 1: Duplicate Bill Prohibition
+Every expense claim must correspond to a unique vendor bill (`bill_number` + `vendor` + `bill_date` + `amount`). Any duplicate submission (`is_duplicate = true`) must be **rejected** immediately.
 
-## R2. Duplicate Claim Prohibition
-2. Duplicate claims (same employee, bill number, date, and amount) are not allowed.
+## Rule 2: Daily Meal Cap
+Employees are entitled to a maximum daily meal reimbursement of **₹1,500** per calendar day (`bill_date`). If the current claim amount plus prior approved/pending meal claims for the same `employee_id` and `bill_date` exceeds ₹1,500, the claim must be **rejected**.
 
-## R3. Employee Meal Cap
-3. Meal expenses are capped at ₹800 per employee per day. Claims exceeding this cap for a single day will be rejected or reduced.
+## Rule 3: Mandatory Receipt & GST Details
+All claims must include `amount`, `bill_date`, `bill_number`, `vendor`, and `category`. Claims above ₹2,500 for lodging, meals, or travel must include a valid `gst_number`. If any required field is missing (`missing_fields` non-empty), the decision must be **needs_more_info**.
 
-## R4. Alcohol/Tobacco Exclusion
-4. Expenses for alcohol or tobacco are strictly excluded from reimbursement.
+## Rule 4: Travel Date Window
+Expenses must be incurred within the approved `travel_dates` (`start` to `end` inclusive). Claims dated outside the approved travel window must be **rejected**.
 
-## R5. Cab Rules
-5. Cab claims must include a valid bill number, date, and vendor. Only official ride-hailing services (e.g., Ola, Uber) are allowed. Personal vehicle or cash receipts are not accepted.
+## Rule 5: Grade-Based Lodging & Travel Limits
+- **Grade A / B (Junior/Mid)**: Domestic economy travel only; lodging capped at ₹4,000/night.
+- **Grade C / D (Senior/Exec)**: Business-class allowed for flights > 4 hours; lodging capped at ₹8,000/night.
+Claims exceeding grade limits must be **rejected**.
 
-## R6. Hotel Grade Caps
-6. Hotel reimbursement is capped by employee grade:
-   - Grades G1/G2: ₹3,500 per night
-   - Grades G3/G4: ₹5,500 per night
-   - Claims above these caps will be reduced to the maximum allowed.
+## Rule 6: Prohibited Categories
+Alcohol, personal entertainment, spa/wellness, and fines/penalties are strictly non-reimbursable and must be **rejected**.
 
-## R7. Train PNR Rules
-7. Train travel claims must include a valid Indian PNR and match travel dates with the claim period.
-
-## R8. GSTIN Validation
-8. For claims ≥ ₹2,500, a valid 15-character Indian GSTIN is mandatory. Claims missing or with invalid GSTINs will be rejected.
-
-## R9. Travel Date Window
-9. All expenses must fall within the approved travel dates. Out-of-window claims are not reimbursed.
-
-## R10. Invoice Math Consistency
-10. The sum of itemized amounts on the bill must match the total claimed amount. Discrepancies will result in rejection or correction.
-
----
-
-## Kickoff Rules (To be defined)
-
-[End of Policy v1]
+## Rule 7: Kickoff Rule — Weekend & Holiday Meals
+Meals claimed on weekends or public holidays require explicit `trip_purpose` mentioning client meeting or emergency travel; otherwise mark **needs_more_info**.
