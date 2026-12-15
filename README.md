@@ -1,5 +1,13 @@
 # Expense Claim Checker (Track A: LLM / RAG)
 
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.163-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-9.0-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-GPT--OSS--120B-F55036?style=for-the-badge)
+![Pydantic](https://img.shields.io/badge/Pydantic-v2-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-37%20Passed-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+
 > **Live Deployment (Render):** **[https://your-render-app.onrender.com](https://your-render-app.onrender.com)** *(replace with your live Render URL)*
 > * **Workbench UI:** `/` · **Swagger API:** `/docs` · **Health:** `/health` · **Version (SHA + Model):** `/version`
 
