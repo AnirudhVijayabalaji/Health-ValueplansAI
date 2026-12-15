@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>Expense Audit Desk | Health Valueplans</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #F8FAFC;
+      --paper-deep: #F3F6FA;
+      --ink: #172033;
+      --muted: #64748B;
+      --line: #E5EAF1;
+      --line-dark: #CBD5E1;
+      --green: #10B981;
+      --green-wash: #ECFDF5;
+      --red: #E11D48;
+      --red-wash: #FFF1F2;
+      --amber: #D97706;
+      --amber-wash: #FFFBEB;
+      --brand: #4F46E5;
+      --brand-wash: #EEF2FF;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --sans: "Plus Jakarta Sans", Inter, Aptos, "Segoe UI", sans-serif;
+      --rail: 280px;
+      --trace: 420px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 13px; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .mono, .money, .rule-code, .stamp, .metric-value, .receipt, .claim-id, .timestamp { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .app-shell { min-height: 100%; display: grid; grid-template-rows: 66px 1fr; }
+    .topbar { height: 66px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--ink); background: var(--paper); }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--ink); font-family: var(--mono); font-weight: 600; font-size: 11px; transform: rotate(-4deg); }
+    .brand-title { font-size: 14px; font-weight: 700; line-height: 1.15; }
+    .brand-subtitle { margin-top: 3px; color: var(--muted); font: 10px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+    .top-meta { display: flex; align-items: center; gap: 18px; }
+    .connection { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .connection::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+    .connection.online::before { background: var(--green); }
+    .clock { color: var(--muted); font: 10px var(--mono); }
+    .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 36px; border: 1px solid var(--ink); padding: 0 13px; color: var(--paper); background: var(--ink); font-weight: 600; transition: background .16s ease, color .16s ease; }
+    .primary-button:hover { color: var(--ink); background: transparent; }
+    .button-plus { font: 18px/1 var(--mono); }
+    .desk { min-width: 0; width: 100%; min-height: 0; display: grid; grid-template-columns: var(--rail) minmax(310px, 1fr) var(--trace); }
+    .queue, .evidence, .trace { min-width: 0; min-height: 0; }
+    .queue { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: #f3f0e9; }
+    .section-heading { padding: 17px 17px 12px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--muted); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .heading-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 5px; }
+    .heading-row h1, .heading-row h2 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 600; }
+    .count { color: var(--muted); font: 11px var(--mono); }
+    .filter-strip { display: flex; gap: 4px; padding: 10px 12px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+    .filter-button { flex: 0 0 auto; border: 1px solid transparent; padding: 6px 7px; color: var(--muted); background: transparent; font: 9px var(--mono); text-transform: uppercase; }
+    .filter-button:hover, .filter-button.active { border-color: var(--line-dark); color: var(--ink); background: var(--paper); }
+    .claim-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-color: var(--line-dark) transparent; scrollbar-width: thin; }
+    .claim-row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px; align-items: center; padding: 12px 14px; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: transparent; transition: background .15s ease; }
+    .claim-row:hover { background: #fbfaf6; }
+    .claim-row.selected { position: relative; background: #fffefa; }
+    .claim-row.selected::before { position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--ink); content: ""; }
+    .claim-id { font-size: 11px; font-weight: 600; }
+    .claim-employee { color: var(--muted); font: 10px var(--mono); text-align: right; }
+    .claim-category { color: var(--muted); font-size: 10px; text-transform: capitalize; }
+    .money { font-size: 11px; font-weight: 500; text-align: right; }
+    .queue-foot { display: flex; justify-content: space-between; gap: 8px; padding: 10px 14px; color: var(--muted); border-top: 1px solid var(--line); font: 9px var(--mono); text-transform: uppercase; }
+    .evidence { display: flex; flex-direction: column; background: var(--paper); }
+    .evidence-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 19px 22px 15px; border-bottom: 1px solid var(--line); }
+    .evidence-title { margin: 5px 0 0; font-size: 20px; letter-spacing: 0; font-weight: 600; }
+    .evidence-subtitle { margin-top: 5px; color: var(--muted); font: 10px var(--mono); }
+    .category-mark { padding: 5px 8px; border: 1px solid var(--line-dark); font: 10px var(--mono); text-transform: uppercase; }
+    .receipt-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+    .meta-cell { padding: 11px 15px; border-right: 1px solid var(--line); }
+    .meta-cell:last-child { border-right: 0; }
+    .meta-label { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+    .meta-value { margin-top: 5px; font: 11px var(--mono); overflow-wrap: anywhere; }
+    .receipt-wrap { flex: 1; min-height: 180px; overflow: auto; padding: 21px 22px; background-image: linear-gradient(to right, transparent 0, transparent 48px, rgba(214,211,205,.55) 49px, transparent 50px), repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(214,211,205,.32) 32px); }
+    .receipt { max-width: 740px; margin: 0 auto; font-size: 12px; line-height: 2; }
+    .receipt-line { display: grid; grid-template-columns: 35px minmax(0, 1fr); min-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .line-number { padding-right: 11px; color: #a19d95; font-size: 10px; text-align: right; user-select: none; }
+    .line-text { display: block; width: fit-content; max-width: 100%; padding: 0 4px; transition: background .2s ease, box-shadow .2s ease; }
+    .receipt-line.highlight .line-text { background: #fff0b8; box-shadow: inset 0 -2px 0 var(--amber); animation: mark-line .65s ease both; }
+    @keyframes mark-line { 0% { transform: translateX(7px); opacity: .35; } 100% { transform: translateX(0); opacity: 1; } }
+    .evidence-note { display: flex; align-items: center; gap: 8px; padding: 10px 22px; color: var(--muted); border-top: 1px solid var(--line); font: 9px var(--mono); text-transform: uppercase; }
+    .evidence-note::before { content: ""; width: 16px; height: 1px; background: var(--amber); }
+    .trace { display: flex; flex-direction: column; overflow-y: auto; border-left: 1px solid var(--line); background: #f3f0e9; scrollbar-color: var(--line-dark) transparent; scrollbar-width: thin; }
+    .trace-top { padding: 17px 18px 14px; border-bottom: 1px solid var(--line); }
+    .trace-topline { display: flex; justify-content: space-between; align-items: center; }
+    .trace-top h2 { margin: 5px 0 0; font-size: 17px; font-weight: 600; }
+    .trace-id { color: var(--muted); font: 10px var(--mono); }
+    .pipeline { display: flex; align-items: center; gap: 6px; margin-top: 15px; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+    .pipeline-step { color: var(--ink); }
+    .pipeline-arrow { color: var(--line-dark); }
+    .trace-stage { padding: 15px 18px; border-bottom: 1px solid var(--line); }
+    .stage-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .stage-name { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 11px; }
+    .stage-number { width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--line-dark); font: 10px var(--mono); }
+    .stage-tag { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .field { min-width: 0; min-height: 54px; padding: 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(247,245,240,.42); cursor: pointer; transition: background .14s ease; }
+    .field:hover { background: #fffefa; }
+    .field-key { display: block; margin-bottom: 5px; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+    .field-value { display: block; overflow: hidden; font: 10px var(--mono); text-overflow: ellipsis; white-space: nowrap; }
+    .field-value.empty { color: var(--red); }
+    .badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .micro-label { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+    .pill { max-width: 100%; padding: 4px 6px; border: 1px solid var(--line-dark); color: var(--ink); background: transparent; font: 9px var(--mono); overflow-wrap: anywhere; }
+    .pill.good { color: var(--green); border-color: var(--green); }
+    .pill.bad { color: var(--red); border-color: var(--red); }
+    .pill.warn { color: var(--amber); border-color: var(--amber); }
+    .meter-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; font: 10px var(--mono); }
+    .meter-track { height: 5px; background: #dfdcd5; }
+    .meter-fill { width: 0; height: 100%; background: var(--green); transition: width .45s ease, background .2s ease; }
+    .meter-fill.over { background: var(--red); }
+    .meter-caption { margin-top: 7px; color: var(--muted); font-size: 10px; }
+    .index-key { padding: 9px; border: 1px solid var(--line); background: var(--paper); font: 9px/1.7 var(--mono); overflow-wrap: anywhere; }
+    .index-status { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+    .stamp { display: inline-block; padding: 5px 7px; border: 2px solid currentColor; font-size: 10px; font-weight: 600; letter-spacing: .04em; transform: rotate(-1.5deg); }
+    .stamp.approve { color: var(--green); background: var(--green-wash); }
+    .stamp.reject { color: var(--red); background: var(--red-wash); }
+    .stamp.needs_more_info { color: var(--amber); background: var(--amber-wash); }
+    .verdict-reason { margin: 12px 0 0; line-height: 1.55; }
+    details.rule-detail { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+    details.rule-detail summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-size: 10px; font-weight: 600; }
+    details.rule-detail summary::-webkit-details-marker { display: none; }
+    details.rule-detail summary::after { margin-left: auto; content: "+"; font: 15px var(--mono); }
+    details.rule-detail[open] summary::after { content: "−"; }
+    .rule-code { color: var(--red); }
+    .rule-clause { margin: 9px 0 0; padding-left: 10px; border-left: 2px solid var(--amber); color: #55524b; font-size: 10px; line-height: 1.6; cursor: pointer; }
+    .baseline-line { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font: 9px var(--mono); }
+    .baseline-line + .baseline-line { margin-top: 6px; }
+    .toast { position: fixed; z-index: 20; right: 18px; bottom: 18px; max-width: min(390px, calc(100vw - 36px)); padding: 11px 14px; border: 1px solid var(--ink); background: var(--paper); box-shadow: 4px 4px 0 var(--ink); font-size: 12px; }
+    .toast[hidden] { display: none; }
+    .drawer-scrim { position: fixed; z-index: 30; inset: 0; display: flex; justify-content: flex-end; background: rgba(24,24,27,.28); }
+    .drawer-scrim[hidden] { display: none; }
+    .drawer { width: min(480px, 100%); height: 100%; display: flex; flex-direction: column; background: var(--paper); box-shadow: -8px 0 28px rgba(24,24,27,.12); animation: drawer-in .2s ease both; }
+    @keyframes drawer-in { from { transform: translateX(20px); opacity: .5; } to { transform: translateX(0); opacity: 1; } }
+    .drawer-head { display: flex; align-items: flex-start; justify-content: space-between; padding: 19px 21px; border-bottom: 1px solid var(--ink); }
+    .drawer-head h2 { margin: 4px 0 0; font-size: 20px; font-weight: 600; }
+    .icon-button { width: 32px; height: 32px; border: 1px solid var(--line-dark); background: transparent; font: 17px var(--mono); }
+    .icon-button:hover { background: var(--paper-deep); }
+    .drawer-form { flex: 1; overflow-y: auto; padding: 18px 21px; }
+    .form-label { display: block; margin: 0 0 7px; font: 10px var(--mono); text-transform: uppercase; }
+    textarea, .form-control { width: 100%; border: 1px solid var(--line-dark); border-radius: 0; outline: 0; background: #fffefa; }
+    textarea:focus, .form-control:focus { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+    textarea { min-height: 230px; resize: vertical; padding: 11px; font: 11px/1.6 var(--mono); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+    .form-control { height: 37px; padding: 0 9px; font: 11px var(--mono); }
+    .form-help { margin-top: 12px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .drawer-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 21px; border-top: 1px solid var(--line); }
+    .secondary-button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line-dark); background: transparent; font-size: 11px; }
+    .secondary-button:hover { background: var(--paper-deep); }
+    .loading { opacity: .58; pointer-events: none; }
+    @media (min-width: 1500px) { :root { --rail: 300px; --trace: 458px; } .topbar { padding: 0 30px; } .section-heading, .trace-stage, .trace-top { padding-left: 22px; padding-right: 22px; } }
+    @media (max-width: 1060px) { :root { --rail: 238px; --trace: 370px; } .desk { grid-template-columns: var(--rail) minmax(280px, 1fr) var(--trace); } .evidence-header { padding-left: 16px; padding-right: 16px; } .trace-stage { padding-left: 13px; padding-right: 13px; } }
+    @media (max-width: 920px) {
+      .app-shell { grid-template-rows: auto 1fr; }
+      .topbar { min-height: 64px; height: auto; padding: 12px 14px; }
+      .top-meta { gap: 10px; }
+      .clock { display: none; }
+      .desk { grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: minmax(390px, 55vh) auto; }
+      .queue { grid-column: 1; grid-row: 1 / span 2; min-height: 0; }
+      .evidence { grid-column: 2; grid-row: 1; min-height: 390px; }
+      .trace { grid-column: 2; grid-row: 2; overflow: visible; border-top: 1px solid var(--line); border-left: 0; }
+      .claim-list { max-height: calc(100vh - 260px); }
+    }
+    @media (max-width: 590px) {
+      .topbar { align-items: flex-start; gap: 10px; }
+      .brand { gap: 9px; }
+      .brand-title { font-size: 12px; }
+      .brand-subtitle { font-size: 8px; }
+      .brand-mark { width: 26px; height: 26px; }
+      .top-meta { flex-direction: column-reverse; align-items: flex-end; gap: 7px; }
+      .primary-button { min-height: 32px; padding: 0 9px; font-size: 10px; white-space: nowrap; }
+      .connection { font-size: 8px; }
+      .desk { display: flex; flex-direction: column; }
+      .queue { order: 0; border-right: 0; border-bottom: 1px solid var(--ink); }
+      .queue .section-heading { display: flex; justify-content: space-between; align-items: flex-end; padding: 11px 13px 8px; }
+      .queue .heading-row { margin: 0; }
+      .queue .heading-row h1 { font-size: 14px; }
+      .queue .eyebrow { font-size: 8px; }
+      .filter-strip { padding: 6px 9px; }
+      .filter-button { padding: 5px 7px; font-size: 8px; }
+      .claim-list { display: flex; width: 100%; min-width: 0; max-width: 100%; max-height: 126px; overflow: auto hidden; }
+      .claim-row { flex: 0 0 164px; grid-template-columns: 1fr auto; padding: 9px 10px; border-right: 1px solid var(--line); border-bottom: 0; }
+      .queue-foot { padding: 7px 12px; }
+      .evidence { order: 1; min-height: 400px; }
+      .evidence-header { padding: 14px; }
+      .evidence-title { font-size: 18px; }
+      .receipt-meta { grid-template-columns: 1fr 1fr; }
+      .meta-cell { padding: 9px 11px; }
+      .meta-cell:nth-child(2) { border-right: 0; }
+      .meta-cell:last-child { display: none; }
+      .receipt-wrap { padding: 18px 10px; }
+      .receipt { font-size: 10px; }
+      .trace { order: 2; }
+      .trace-top { padding: 14px; }
+      .trace-stage { padding: 14px; }
+      .drawer { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+    /* Consumer-fintech surface system */
+    html, body { min-width: 320px; background: var(--paper); }
+    body { color: var(--ink); font-family: var(--sans); }
+    .app-shell { width: 100%; height: 100vh; height: 100dvh; min-height: 620px; grid-template-rows: 70px auto minmax(0, 1fr); }
+    .topbar { height: 70px; padding: 0 22px; border-bottom: 1px solid var(--line); background: #fff; box-shadow: 0 2px 12px rgba(15, 23, 42, .035); }
+    .brand { gap: 12px; }
+    .brand-mark { width: 50px; height: 50px; border: 0; transform: none; }
+    .mascot svg { width: 50px; height: 50px; overflow: visible; animation: mascot-bob 3s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(79,70,229,.13)); }
+    .brand-title { color: #172033; font-size: 15px; letter-spacing: 0; }
+    .brand-subtitle { color: #7b8798; font: 9px var(--mono); letter-spacing: .07em; }
+    .top-meta { gap: 16px; }
+    .connection { padding: 7px 10px; border: 1px solid #dce5ef; border-radius: 999px; background: #f8fafc; font-size: 9px; }
+    .connection::before { box-shadow: 0 0 0 3px rgba(217,119,6,.12); }
+    .connection.online::before { box-shadow: 0 0 0 3px rgba(16,185,129,.14); }
+    .clock { font: 10px var(--mono); }
+    .primary-button { min-height: 38px; border: 1px solid var(--brand); border-radius: 11px; padding: 0 15px; color: #fff; background: var(--brand); box-shadow: 0 5px 13px rgba(79,70,229,.18); transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .primary-button:hover { transform: translateY(-1px); color: #fff; background: #4338ca; box-shadow: 0 8px 18px rgba(79,70,229,.25); }
+    .primary-button:focus-visible, .secondary-button:focus-visible, .icon-button:focus-visible, .filter-button:focus-visible, .kpi-pill:focus-visible, .claim-row:focus-visible, .field:focus-visible { outline: 3px solid rgba(79,70,229,.25); outline-offset: 2px; }
+    .overview { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px 10px; background: var(--paper); }
+    .kpi-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .kpi-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; border: 1px solid #e0e7f0; border-radius: 999px; padding: 4px 11px 4px 6px; color: #516074; background: #fff; box-shadow: 0 3px 10px rgba(15,23,42,.035); cursor: pointer; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+    .kpi-pill:hover { transform: translateY(-1px); border-color: #b9c3f5; }
+    .kpi-pill.active { border-color: #c7d2fe; color: #3730a3; background: #eef2ff; }
+    .kpi-count { display: grid; min-width: 24px; height: 24px; place-items: center; border-radius: 50%; color: #334155; background: #f1f5f9; font: 10px var(--mono); }
+    .kpi-pill[data-kpi="approve"] .kpi-count { color: #047857; background: #d1fae5; }
+    .kpi-pill[data-kpi="reject"] .kpi-count { color: #be123c; background: #ffe4e6; }
+    .kpi-pill[data-kpi="needs_more_info"] .kpi-count { color: #b45309; background: #fef3c7; }
+    .kpi-label { font-size: 10px; font-weight: 700; }
+    .helper-banner { display: flex; align-items: center; gap: 8px; max-width: 510px; margin: 0; color: #64748b; font-size: 10px; line-height: 1.45; }
+    .helper-icon { display: grid; flex: 0 0 22px; height: 22px; place-items: center; border-radius: 8px; color: var(--brand); background: #eef2ff; }
+    .desk { grid-template-columns: minmax(230px, var(--rail)) minmax(320px, 1fr) minmax(340px, var(--trace)); gap: 12px; padding: 8px 16px 16px; }
+    .queue, .evidence, .trace { border: 1px solid #e7edf4; border-radius: 17px; background: #fff; box-shadow: 0 8px 24px rgba(15, 23, 42, .06); }
+    .queue { overflow: hidden; }
+    .section-heading { padding: 16px 16px 12px; border-bottom: 1px solid #edf1f6; }
+    .eyebrow { color: #8090a3; font: 9px var(--mono); letter-spacing: .08em; }
+    .heading-row { align-items: center; margin-top: 6px; }
+    .heading-row h1, .heading-row h2 { color: #172033; font-size: 17px; }
+    .count { color: #8290a1; font: 10px var(--mono); }
+    .filter-strip { gap: 3px; padding: 9px 10px; border-bottom: 1px solid #edf1f6; }
+    .filter-button { border: 1px solid transparent; border-radius: 999px; padding: 6px 8px; color: #77869a; font: 8px var(--mono); }
+    .filter-button:hover, .filter-button.active { border-color: #c7d2fe; color: #4338ca; background: #eef2ff; }
+    .claim-list { scrollbar-color: #cbd5e1 transparent; }
+    .claim-row { gap: 5px 7px; padding: 11px 12px; border-bottom: 1px solid #f0f3f7; transition: background .16s ease, transform .16s ease; }
+    .claim-row:hover { background: #f8faff; }
+    .claim-row.selected { background: #f3f5ff; }
+    .claim-row.selected::before { width: 3px; border-radius: 0 4px 4px 0; background: var(--brand); }
+    .claim-id { color: #263248; font-size: 10px; }
+    .claim-employee { color: #8793a3; font-size: 8px; }
+    .claim-category { color: #738197; font-size: 9px; }
+    .money { color: #28364d; font-size: 10px; }
+    .claim-categoryline { display: flex; align-items: center; gap: 5px; }
+    .category-sticker { display: inline-grid; flex: 0 0 23px; width: 23px; height: 23px; place-items: center; border-radius: 8px; background: #f3f6ff; }
+    .category-sticker svg { width: 21px; height: 21px; }
+    .queue-foot { padding: 9px 13px; color: #8b97a7; border-top: 1px solid #edf1f6; font-size: 8px; }
+    .evidence { overflow: hidden; }
+    .evidence-header { align-items: center; padding: 16px 18px 13px; border-bottom: 1px solid #edf1f6; }
+    .evidence-title { color: #172033; font-size: 19px; }
+    .evidence-subtitle { color: #8995a5; font-size: 9px; }
+    .category-mark { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #e5eaf2; border-radius: 999px; padding: 4px 9px 4px 5px; color: #58677c; background: #fff; font: 9px var(--mono); }
+    .receipt-meta { border-bottom-color: #edf1f6; }
+    .meta-cell { border-right-color: #edf1f6; }
+    .meta-label { color: #8b97a7; font-size: 8px; }
+    .meta-value { color: #334155; font: 10px var(--mono); }
+    .receipt-wrap { margin: 12px; border: 1px solid #e9eef5; border-radius: 13px; padding: 18px 13px; background-color: #fbfcfe; background-image: linear-gradient(to right, transparent 0, transparent 47px, rgba(203,213,225,.46) 48px, transparent 49px), repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(226,232,240,.42) 32px); }
+    .receipt { color: #35445a; font-size: 11px; }
+    .line-number { color: #a3adba; font-size: 9px; }
+    .receipt-line.highlight .line-text { border-radius: 5px; background: #fff4c2; box-shadow: inset 0 -2px 0 #f4b740; }
+    .evidence-note { padding: 9px 17px; color: #8a96a5; border-top: 0; font-size: 8px; }
+    .evidence-note::before { height: 3px; border-radius: 99px; background: #f4b740; }
+    .trace { overflow-y: auto; border: 1px solid #e7edf4; scrollbar-color: #cbd5e1 transparent; }
+    .trace-top { padding: 15px 16px 13px; border-bottom: 1px solid #edf1f6; }
+    .trace-top h2 { color: #172033; font-size: 16px; }
+    .trace-id { color: #8995a5; font-size: 9px; }
+    .pipeline { gap: 5px; margin-top: 12px; color: #8190a3; font-size: 8px; }
+    .pipeline-step { color: #4b5a70; }
+    .trace-stage { padding: 13px 15px; border-bottom-color: #edf1f6; }
+    .stage-name { color: #26364c; font-size: 10px; }
+    .stage-number { border: 0; border-radius: 7px; color: #4f46e5; background: #eef2ff; font-size: 9px; }
+    .stage-tag { color: #97a2b1; font-size: 8px; }
+    .field-grid { gap: 6px; border: 0; }
+    .field { min-height: 51px; border: 1px solid #e7edf4; border-radius: 10px; padding: 8px; background: #fbfcfe; }
+    .field:hover { border-color: #c7d2fe; background: #f5f6ff; }
+    .field-key { color: #8996a8; font-size: 8px; }
+    .field-value { color: #334155; font-size: 9px; }
+    .field-value.empty { color: var(--red); }
+    .badge-row { margin-top: 9px; }
+    .micro-label { color: #8794a5; font-size: 8px; }
+    .pill { border: 1px solid #e2e8f0; border-radius: 999px; padding: 4px 8px; color: #53647b; background: #f8fafc; font-size: 8px; }
+    .pill.good { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
+    .pill.bad { color: #be123c; border-color: #fecdd3; background: #fff1f2; }
+    .pill.warn { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+    .meter-head { color: #44546a; font-size: 9px; }
+    .meter-track { height: 7px; overflow: hidden; border-radius: 99px; background: #e7edf4; }
+    .meter-fill { border-radius: inherit; background: linear-gradient(90deg, #34d399, #10b981); }
+    .meter-fill.over { background: linear-gradient(90deg, #fb7185, #e11d48); }
+    .meter-caption { color: #8793a3; font-size: 9px; }
+    .index-key { border: 1px dashed #cbd5e1; border-radius: 9px; color: #526178; background: #f8fafc; font-size: 8px; }
+    .index-status { margin-top: 9px; }
+    .stamp { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; min-height: 57px; border: 1px solid; border-radius: 14px; padding: 7px 12px 7px 8px; font: 700 11px var(--sans); letter-spacing: .04em; transform: none; }
+    .stamp.approve { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
+    .stamp.reject { color: #be123c; border-color: #fecdd3; background: #fff1f2; }
+    .stamp.needs_more_info { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+    .verdict-art { width: 42px; height: 42px; flex: 0 0 42px; }
+    .verdict-reason { color: #4e5e74; font-size: 10px; }
+    details.rule-detail { border-top-color: #edf1f6; }
+    details.rule-detail summary { color: #34445a; font-size: 9px; }
+    .rule-code { color: var(--brand); }
+    .rule-clause { border-left-color: #a5b4fc; border-radius: 0 7px 7px 0; padding: 8px 10px; color: #5c6b7f; background: #f7f8ff; font-size: 9px; }
+    .baseline-line { color: #8793a3; font-size: 8px; }
+    .baseline-line strong { color: #4c5c71; }
+    .toast { border: 1px solid #dbe3ee; border-radius: 12px; color: #27364b; background: #fff; box-shadow: 0 8px 24px rgba(15,23,42,.12); }
+    .drawer-scrim { background: rgba(36, 48, 69, .28); backdrop-filter: blur(3px); }
+    .drawer { border-radius: 22px 0 0 22px; background: #fff; box-shadow: -12px 0 36px rgba(15,23,42,.15); }
+    .drawer-head { border-bottom-color: #e7edf4; }
+    .drawer-head h2 { color: #172033; }
+    .icon-button { border: 1px solid #e2e8f0; border-radius: 10px; color: #56657a; background: #f8fafc; }
+    .icon-button:hover, .secondary-button:hover { color: #4338ca; border-color: #c7d2fe; background: #eef2ff; }
+    .drawer-form { padding: 18px 21px; }
+    .form-label { color: #596980; font: 9px var(--mono); }
+    textarea, .form-control { border: 1px solid #dce4ef; border-radius: 11px; color: #26364c; background: #fbfcfe; }
+    textarea:focus, .form-control:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
+    .form-help { color: #7b899b; }
+    .drawer-foot { border-top-color: #e7edf4; }
+    .secondary-button { border: 1px solid #dce4ef; border-radius: 10px; color: #4b5c72; background: #fff; }
+    .fade-slide-in { animation: fadeSlideIn .32s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes mascot-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-3px) rotate(1deg); } }
+    .verdict-art.approve { animation: sticker-pop .42s cubic-bezier(.2,1.35,.4,1) both; }
+    .verdict-art.reject { animation: sticker-nod .45s ease both; }
+    .verdict-art.needs_more_info { animation: sticker-peek .5s ease both; }
+    @keyframes sticker-pop { from { transform: scale(.72) rotate(-12deg); } to { transform: scale(1) rotate(0); } }
+    @keyframes sticker-nod { 0%,100% { transform: rotate(0); } 35% { transform: rotate(-8deg); } 70% { transform: rotate(5deg); } }
+    @keyframes sticker-peek { from { transform: translateX(5px) scale(.9); opacity: .5; } to { transform: translateX(0) scale(1); opacity: 1; } }
+    .confetti-piece { position: fixed; z-index: 40; top: 34%; left: 50%; width: 7px; height: 11px; border-radius: 2px; pointer-events: none; animation: confetti-pop .85s cubic-bezier(.12,.78,.28,1) forwards; }
+    @keyframes confetti-pop { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x),var(--y)) rotate(var(--turn)); } }
+    .receipt.fade-slide-in, .trace-stage.fade-slide-in { animation: fadeSlideIn .32s cubic-bezier(.2,.8,.2,1) both; }
+    @media (max-width: 920px) {
+      .app-shell { grid-template-rows: auto auto minmax(0,1fr); }
+      .overview { align-items: flex-start; flex-direction: column; gap: 8px; padding: 10px 14px 8px; }
+      .desk { gap: 10px; padding: 7px 12px 12px; grid-template-columns: 220px minmax(0,1fr); }
+      .queue { grid-column: 1; grid-row: 1 / span 2; }
+      .evidence { grid-column: 2; grid-row: 1; }
+      .trace { grid-column: 2; grid-row: 2; }
+    }
+    @media (max-width: 590px) {
+      .app-shell { height: auto; min-height: 100vh; min-height: 100dvh; grid-template-rows: auto auto minmax(0,1fr); }
+      .topbar { min-height: 66px; padding: 8px 12px; align-items: center; }
+      .mascot svg { width: 42px; height: 42px; }
+      .brand-mark { width: 42px; height: 42px; }
+      .brand-title { font-size: 12px; }
+      .brand-subtitle { font-size: 7px; }
+      .top-meta { flex-direction: column-reverse; align-items: flex-end; gap: 4px; }
+      .connection { padding: 4px 7px; font-size: 7px; }
+      .primary-button { min-height: 32px; border-radius: 9px; padding: 0 9px; font-size: 9px; }
+      .overview { gap: 7px; padding: 9px 12px 8px; }
+      .kpi-strip { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+      .kpi-pill { justify-content: flex-start; min-width: 0; min-height: 31px; padding-right: 7px; }
+      .kpi-label { font-size: 9px; }
+      .helper-banner { align-items: flex-start; font-size: 9px; }
+      .desk { display: flex; flex-direction: column; gap: 9px; padding: 5px 9px 12px; }
+      .queue { order: 0; width: 100%; border-bottom: 1px solid #e7edf4; }
+      .queue .section-heading { display: block; padding: 10px 13px 8px; }
+      .queue .eyebrow { font-size: 8px; }
+      .queue .heading-row { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 3px; }
+      .queue .heading-row h1 { font-size: 15px; }
+      .queue .count { flex: 0 0 auto; padding-left: 10px; font-size: 10px; }
+      .filter-strip { padding: 6px 8px; }
+      .filter-button { padding: 5px 7px; font-size: 7px; }
+      .claim-list { display: flex; width: 100%; min-width: 0; max-width: 100%; max-height: 112px; overflow: auto hidden; }
+      .claim-row { flex: 0 0 158px; grid-template-columns: minmax(0,1fr) auto; gap: 4px 6px; padding: 8px 9px; border-right: 1px solid #edf1f6; border-bottom: 0; }
+      .category-sticker { width: 20px; height: 20px; flex-basis: 20px; }
+      .category-sticker svg { width: 18px; height: 18px; }
+      .queue-foot { padding: 6px 10px; }
+      .evidence { order: 1; min-height: 370px; }
+      .evidence-header { gap: 7px; padding: 12px; }
+      .evidence-title { max-width: 60vw; font-size: 16px; overflow-wrap: anywhere; }
+      .evidence-subtitle { font-size: 8px; overflow-wrap: anywhere; }
+      .category-mark { flex: 0 0 auto; padding-right: 7px; font-size: 8px; }
+      .receipt-meta { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .meta-cell { min-width: 0; padding: 8px; border-right: 1px solid #edf1f6 !important; }
+      .meta-cell:last-child { display: block; border-right: 0 !important; }
+      .meta-value { font-size: 8px; }
+      .receipt-wrap { min-height: 190px; margin: 8px; padding: 14px 7px; }
+      .receipt { font-size: 9px; }
+      .receipt-line { grid-template-columns: 29px minmax(0,1fr); }
+      .line-number { padding-right: 7px; font-size: 8px; }
+      .trace { order: 2; max-height: none; }
+      .trace-top { padding: 12px 13px; }
+      .trace-stage { padding: 12px; }
+      .field-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .stage-tag { max-width: 100px; text-align: right; }
+      .meter-head { font-size: 8px; }
+      .drawer { width: 100%; border-radius: 20px 20px 0 0; }
+      .drawer-scrim { align-items: flex-end; }
+      .drawer-form { padding: 14px; }
+      .drawer-head, .drawer-foot { padding: 13px 15px; }
+      textarea { min-height: 175px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark mascot" aria-hidden="true">
+          <svg viewBox="0 0 72 72" role="img" aria-label="Smiling receipt mascot">
+            <path d="M17 10h38v48l-6-4-7 5-7-5-7 5-5-5-6 4z" fill="#fff" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M25 19h22M25 26h11" stroke="#c7d2fe" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="29" cy="37" r="7" fill="#fff" stroke="#172033" stroke-width="2.2"/><circle cx="45" cy="37" r="7" fill="#fff" stroke="#172033" stroke-width="2.2"/>
+            <path d="M36 37h2M28 37h2m14 0h2" stroke="#172033" stroke-width="2" stroke-linecap="round"/>
+            <path d="M31 47q5 5 10 0" fill="none" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M49 48l8-3 8 3v7q0 7-8 11-8-4-8-11z" fill="#10B981" stroke="#fff" stroke-width="2"/>
+            <path d="m53 55 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m12 30 2 3 3 1-3 2-1 3-2-3-3-1 3-2z" fill="#FBBF24"/>
+          </svg>
+        </div>
+        <div><div class="brand-title">Health Valueplans</div><div class="brand-subtitle">Expense claims / forensic review</div></div>
+      </div>
+      <div class="top-meta">
+        <span class="connection" id="connectionStatus">Local data</span>
+        <span class="clock timestamp" id="deskClock"></span>
+        <button class="primary-button" id="openDrawer"><span class="button-plus" aria-hidden="true">+</span> Test Live Claim</button>
+      </div>
+    </header>
+    <section class="overview" aria-label="Queue summary">
+      <div class="kpi-strip" role="group" aria-label="Filter by decision">
+        <button class="kpi-pill active" data-kpi="all" aria-label="Show all development claims"><span class="kpi-count" id="kpiDev">70</span><span class="kpi-label">Dev claims</span></button>
+        <button class="kpi-pill" data-kpi="approve" aria-label="Show approved claims"><span class="kpi-count" id="kpiApproved">0</span><span class="kpi-label">Approved</span></button>
+        <button class="kpi-pill" data-kpi="reject" aria-label="Show rejected claims"><span class="kpi-count" id="kpiRejected">0</span><span class="kpi-label">Rejected</span></button>
+        <button class="kpi-pill" data-kpi="needs_more_info" aria-label="Show claims needing more information"><span class="kpi-count" id="kpiNeedsInfo">0</span><span class="kpi-label">Needs info</span></button>
+      </div>
+      <p class="helper-banner"><span class="helper-icon" aria-hidden="true">✦</span> Click a claim to inspect its receipt, or tap an extracted badge to find the matching line on the bill.</p>
+    </section>
+    <main class="desk">
+      <aside class="queue" aria-label="Claim queue">
+        <div class="section-heading">
+          <div class="eyebrow">01 / Review queue</div>
+          <div class="heading-row"><h1>Claims</h1><span class="count" id="queueCount">000</span></div>
+        </div>
+        <div class="filter-strip" role="group" aria-label="Filter claims">
+          <button class="filter-button active" data-filter="all">All</button>
+          <button class="filter-button" data-filter="approve">Approve</button>
+          <button class="filter-button" data-filter="reject">Reject</button>
+          <button class="filter-button" data-filter="needs_more_info">Needs info</button>
+        </div>
+        <div class="claim-list" id="claimList" aria-live="polite"></div>
+        <div class="queue-foot"><span>Dev sample</span><span id="queueFooterCount">— claims</span></div>
+      </aside>
+      <section class="evidence" aria-label="Bill evidence">
+        <header class="evidence-header">
+          <div><div class="eyebrow">02 / Source document</div><h2 class="evidence-title" id="evidenceTitle">Select a claim</h2><div class="evidence-subtitle" id="evidenceSubtitle">Raw bill transcription / line indexed</div></div>
+          <span class="category-mark" id="categoryMark">—</span>
+        </header>
+        <div class="receipt-meta" id="receiptMeta"></div>
+        <div class="receipt-wrap"><div class="receipt" id="receiptText"></div></div>
+        <div class="evidence-note" id="evidenceNote">Select an extracted field to locate its source</div>
+      </section>
+      <aside class="trace" aria-label="Claim audit trace">
+        <div class="trace-top">
+          <div class="trace-topline"><div class="eyebrow">03 / Decision record</div><span class="trace-id mono" id="traceClaimId">—</span></div>
+          <h2>Pipeline trace</h2>
+          <div class="pipeline"><span class="pipeline-step">Extract</span><span class="pipeline-arrow">→</span><span class="pipeline-step">DB Guard</span><span class="pipeline-arrow">→</span><span class="pipeline-step">Policy Verdict</span></div>
+        </div>
+        <section class="trace-stage">
+          <div class="stage-title"><div class="stage-name"><span class="stage-number">1</span> Level 1 extraction</div><span class="stage-tag" id="extractMode">Record</span></div>
+          <div class="field-grid" id="fieldGrid"></div>
+          <div class="badge-row"><span class="micro-label">GSTIN checksum</span><span id="gstBadge" class="pill">—</span></div>
+          <div class="badge-row"><span class="micro-label">Missing</span><span id="missingFields" class="pill good">None</span></div>
+        </section>
+        <section class="trace-stage">
+          <div class="stage-title"><div class="stage-name"><span class="stage-number">2</span> Deterministic DB checks</div><span class="stage-tag">Composite index</span></div>
+          <div class="meter-head"><span>Daily meal cap</span><span class="mono" id="mealMetric">₹0 / ₹800</span></div>
+          <div class="meter-track"><div class="meter-fill" id="mealMeter"></div></div>
+          <div class="meter-caption" id="mealCaption">Employee-day aggregate from development claims</div>
+          <div class="index-key" id="indexKey">(vendor, bill_number, date, amount)</div>
+          <div class="index-status"><span class="micro-label">Duplicate composite</span><span class="pill good" id="duplicateBadge">UNIQUE</span></div>
+        </section>
+        <section class="trace-stage">
+          <div class="stage-title"><div class="stage-name"><span class="stage-number">3</span> Policy verdict</div><span class="stage-tag" id="verdictRule">R—</span></div>
+          <div id="verdictStamp" class="stamp needs_more_info">NEEDS MORE INFO</div>
+          <p class="verdict-reason" id="verdictReason">Choose a record to inspect the policy result.</p>
+          <details class="rule-detail" id="ruleDetails"><summary><span class="rule-code" id="ruleCode">R—</span><span id="ruleTitle">Cited policy clause</span></summary><p class="rule-clause" id="ruleClause">Policy clause unavailable.</p></details>
+        </section>
+        <section class="trace-stage">
+          <div class="stage-title"><div class="stage-name"><span class="stage-number">↔</span> Regex baseline</div><span class="stage-tag">Comparison</span></div>
+          <div class="baseline-line"><span>Baseline decision</span><strong id="baselineDecision">—</strong></div>
+          <div class="baseline-line"><span>Baseline rule</span><strong id="baselineRule">—</strong></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <div class="drawer-scrim" id="drawerScrim" hidden>
+    <section class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer-head"><div><div class="eyebrow">Controlled test / no persistence</div><h2 id="drawerTitle">Test a live claim</h2></div><button class="icon-button" id="closeDrawer" aria-label="Close drawer" title="Close">×</button></header>
+      <form class="drawer-form" id="liveForm">
+        <label class="form-label" for="liveText">Bill text</label>
+        <textarea id="liveText" required spellcheck="false" placeholder="Vendor: ...&#10;Bill Number: ...&#10;Bill Date: YYYY-MM-DD&#10;Amount: 1250&#10;Category: meal&#10;GSTIN: ..."></textarea>
+        <div class="form-grid">
+          <div><label class="form-label" for="liveGrade">Grade</label><select class="form-control" id="liveGrade"><option>G1</option><option>G2</option><option selected>G3</option><option>G4</option></select></div>
+          <div><label class="form-label" for="livePurpose">Trip purpose</label><input class="form-control" id="livePurpose" value="Business"></div>
+          <div><label class="form-label" for="liveDate">Bill date</label><input class="form-control" id="liveDate" type="date"></div>
+          <div><label class="form-label" for="liveAmount">Amount (INR)</label><input class="form-control" id="liveAmount" type="number" min="0" step="0.01" placeholder="From receipt"></div>
+        </div>
+        <div class="form-help">Evaluation runs against the local development claims for duplicate and employee-day checks. Nothing is written back to the dataset.</div>
+      </form>
+      <footer class="drawer-foot"><button type="button" class="secondary-button" id="loadSelected">Load selected bill</button><button type="submit" form="liveForm" class="primary-button" id="evaluateButton">Evaluate claim <span aria-hidden="true">→</span></button></footer>
+    </section>
+  </div>
+  <div id="confettiBurst" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script>
+    "use strict";
+    const FALLBACK_POLICY = `## R1. Mandatory Bill Fields\nEach claim must include employee ID, grade, trip purpose, travel dates, vendor, bill date, bill number, amount, and category.\n## R2. Duplicate Claim Prohibition\nDuplicate claims with the same employee, bill number, date, and amount are not allowed.\n## R3. Employee Meal Cap\nMeals are capped at ₹800 per employee per day.\n## R4. Alcohol/Tobacco Exclusion\nAlcohol and tobacco expenses are not reimbursed.\n## R5. Cab Rules\nOnly official ride-hailing services such as Ola and Uber are allowed.\n## R6. Hotel Grade Caps\nG1/G2 are capped at ₹3,500 per night; G3/G4 at ₹5,500 per night.\n## R7. Train PNR Rules\nTrain claims require a valid 10-digit PNR.\n## R8. GSTIN Validation\nClaims of ₹2,500 or more require a valid 15-character Indian GSTIN.\n## R9. Travel Date Window\nExpenses must fall within the approved travel dates.\n## R10. Invoice Math Consistency\nItemized amounts must add up to the total claimed amount.`;
+    const FALLBACK_CLAIMS = [
+      { claim_id: "OFFLINE-001", employee_id: "E014", grade: "G3", trip_purpose: "Business", travel_dates: ["2026-12-01", "2026-12-10"], vendor: "Ola", bill_date: "2026-12-04", bill_number: "OLA-77421", amount: 640, category: "cab", gst_number: "", decision: "approve", rule_number: "R1", raw_text: "TAX INVOICE\nVendor: Ola\nEmployee ID: E014\nBill Number: OLA-77421\nBill Date: 2026-12-04\nPickup Time: 09:14\nCategory: cab\nTotal Amount: 640" },
+      { claim_id: "OFFLINE-002", employee_id: "E027", grade: "G2", trip_purpose: "Client Meeting", travel_dates: ["2026-12-01", "2026-12-10"], vendor: "Cedar House", bill_date: "2026-12-06", bill_number: "CH-2907", amount: 4180, category: "hotel", gst_number: "27ABCDR1234E1Z5", decision: "reject", rule_number: "R6", raw_text: "CEDAR HOUSE / TAX INVOICE\nVendor: Cedar House\nEmployee ID: E027\nBill Number: CH-2907\nBill Date: 2026-12-06\nRoom subtotal: 3800\nGSTIN: 27ABCDR1234E1Z5\nTotal Amount: 4180" },
+      { claim_id: "OFFLINE-003", employee_id: "E032", grade: "G4", trip_purpose: "Conference", travel_dates: ["2026-12-01", "2026-12-10"], vendor: "Metro Bistro", bill_date: "2026-12-05", bill_number: "MB-1118", amount: 1190, category: "meal", gst_number: "", decision: "needs_more_info", rule_number: "R1", raw_text: "METRO BISTRO\nVendor: Metro Bistro\nEmployee ID: E032\nBill Number: MB-1118\nBill Date: 2026-12-05\nSubtotal: 1000\nBeer: 190\nTotal Amount: 1190" }
+    ];
+    const state = { claims: [], devClaims: [], devCount: 0, policy: FALLBACK_POLICY, selected: null, filter: "all", live: null, online: false, toastTimer: null, lastCelebratedClaim: null };
+    const $ = (selector) => document.querySelector(selector);
+    const money = (value) => value === null || value === undefined || value === "" ? "—" : new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(value));
+    const text = (value, fallback = "—") => value === null || value === undefined || value === "" ? fallback : String(value);
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    const claimVerdict = (claim) => claim.decision || claim.label?.decision || "needs_more_info";
+    const claimRule = (claim) => claim.rule_number || claim.label?.rule_number || "R1";
+    function toast(message) { const el = $("#toast"); el.textContent = message; el.hidden = false; clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => { el.hidden = true; }, 3400); }
+    function policyClauses() {
+      const clauses = {};
+      for (const match of state.policy.matchAll(/^##\s+(R\d+)\.\s*(.+?)\s*\n([\s\S]*?)(?=^##\s+R\d+\.|\s*^---|\s*^## Kickoff|$)/gm)) {
+        clauses[match[1]] = { title: match[2].trim(), body: match[3].trim().replace(/\n+/g, " ") };
+      }
+      return clauses;
+    }
+    function categorySticker(category, className = "category-sticker") {
+      const kind = String(category || "").toLowerCase();
+      const art = {
+        meal: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 10c-2-2 2-3 0-5m6 5c-2-2 2-3 0-5m6 5c-2-2 2-3 0-5" fill="none" stroke="#10B981" stroke-width="1.7" stroke-linecap="round"/><path d="M5 15h22l-2 8a3 3 0 0 1-3 2h-12a3 3 0 0 1-3-2z" fill="#fb923c" stroke="#9a3412" stroke-width="1.4"/><path d="M6 15c2-3 18-3 20 0" fill="#fff7ed" stroke="#9a3412" stroke-width="1.4"/><path d="M26 17h2a3 3 0 0 1 0 6h-3" fill="none" stroke="#9a3412" stroke-width="1.5"/></svg>`,
+        cab: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m7 13 3-6h12l4 6 2 3v7h-3v-3H8v3H5v-7z" fill="#fef08a" stroke="#854d0e" stroke-width="1.5" stroke-linejoin="round"/><path d="m11 9-2 4h13l-2-4z" fill="#fff" stroke="#854d0e" stroke-width="1.2"/><path d="M5 16h22v4H5z" fill="#4F46E5"/><circle cx="10" cy="22" r="2" fill="#334155"/><circle cx="23" cy="22" r="2" fill="#334155"/><path d="M13 5h6" stroke="#854d0e" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+        hotel: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27V11l10-6 10 6v16" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 27v-7h8v7M10 13h3v3h-3zm9 0h3v3h-3z" fill="#10B981" stroke="#047857" stroke-width="1"/><path d="m25 5 .8 2 2.2.3-1.6 1.5.4 2.2-1.8-1.1-1.9 1.1.4-2.2L21 7.3l2.2-.3z" fill="#fbbf24"/></svg>`,
+        train: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h15a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/><path d="M7 9h17v7H7z" fill="#fff" stroke="#1d4ed8" stroke-width="1.2"/><path d="M7 19h17v3H7z" fill="#fb923c"/><circle cx="10" cy="22" r="1.5" fill="#172033"/><circle cx="21" cy="22" r="1.5" fill="#172033"/><path d="m11 27-3 2m13-2 3 2" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/></svg>`
+      }[kind] || `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h14l5 5v19H8z" fill="#eef2ff" stroke="#4F46E5" stroke-width="1.5"/><path d="M22 4v6h5M12 15h11M12 19h11M12 23h7" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+      return `<span class="${className}" aria-hidden="true">${art}</span>`;
+    }
+    function verdictSticker(decision) {
+      if (decision === "approve") return `<svg class="verdict-art approve" viewBox="0 0 48 48" role="img" aria-label="Celebrating approval"><path d="m24 3 4.3 4.1 5.9-.5 2.2 5.5 5.5 2.2-.5 5.9L45 24l-4.1 4.3.5 5.9-5.5 2.2-2.2 5.5-5.9-.5L24 45l-4.3-4.1-5.9.5-2.2-5.5-5.5-2.2.5-5.9L3 24l4.1-4.3-.5-5.9 5.5-2.2 2.2-5.5 5.9.5z" fill="#a7f3d0" stroke="#10B981" stroke-width="1.8"/><path d="m15 24 6 6 12-13" fill="none" stroke="#047857" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m7 6 1 2 2 1-2 1-1 2-1-2-2-1 2-1zm32 25 1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#f59e0b"/></svg>`;
+      if (decision === "reject") return `<svg class="verdict-art reject" viewBox="0 0 48 48" role="img" aria-label="Kind rejection"><path d="M24 4 42 11v12c0 11-7.5 17-18 21C13.5 40 6 34 6 23V11z" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/><path d="M16 17h16v13a8 8 0 0 1-16 0z" fill="#fff" stroke="#be123c" stroke-width="1.8"/><path d="M19 22h10M20 27l8 0" stroke="#e11d48" stroke-width="2.3" stroke-linecap="round"/><path d="M15 13h18" stroke="#be123c" stroke-width="2" stroke-linecap="round"/></svg>`;
+      return `<svg class="verdict-art needs_more_info" viewBox="0 0 48 48" role="img" aria-label="Detective reviewing details"><circle cx="21" cy="20" r="13" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M15 19a6 6 0 0 1 12 0" fill="#fff" stroke="#92400e" stroke-width="1.4"/><circle cx="18" cy="20" r="1.2" fill="#172033"/><circle cx="24" cy="20" r="1.2" fill="#172033"/><path d="M19 25q2 2 4 0" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/><path d="m30 30 10 10" stroke="#92400e" stroke-width="5" stroke-linecap="round"/><circle cx="21" cy="20" r="13" fill="none" stroke="#d97706" stroke-width="2"/></svg>`;
+    }
+    function burstConfetti() {
+      const layer = $("#confettiBurst");
+      const colors = ["#10B981", "#4F46E5", "#f59e0b", "#fb7185", "#38bdf8"];
+      for (let index = 0; index < 18; index += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.background = colors[index % colors.length];
+        piece.style.setProperty("--x", `${Math.round(Math.random() * 260 - 130)}px`);
+        piece.style.setProperty("--y", `${Math.round(Math.random() * 190 - 60)}px`);
+        piece.style.setProperty("--turn", `${Math.round(Math.random() * 500 - 250)}deg`);
+        layer.append(piece);
+        setTimeout(() => piece.remove(), 950);
+      }
+    }
+    function renderKpis() {
+      const claims = state.devClaims;
+      const counts = { approve: 0, reject: 0, needs_more_info: 0 };
+      for (const claim of claims) counts[claimVerdict(claim)] = (counts[claimVerdict(claim)] || 0) + 1;
+      $("#kpiDev").textContent = String(state.devCount);
+      $("#kpiApproved").textContent = String(counts.approve || 0);
+      $("#kpiRejected").textContent = String(counts.reject || 0);
+      $("#kpiNeedsInfo").textContent = String(counts.needs_more_info || 0);
+      document.querySelectorAll(".kpi-pill").forEach((button) => button.classList.toggle("active", button.dataset.kpi === state.filter));
+    }
+    function renderQueue() {
+      const items = state.claims.filter((claim) => state.filter === "all" || claimVerdict(claim) === state.filter);
+      renderKpis();
+      $("#queueCount").textContent = String(items.length).padStart(3, "0");
+      $("#queueFooterCount").textContent = `${state.claims.length} claims`;
+      $("#claimList").innerHTML = items.map((claim) => `<button class="claim-row ${state.selected?.claim_id === claim.claim_id ? "selected" : ""}" data-id="${escapeHTML(claim.claim_id)}" aria-pressed="${state.selected?.claim_id === claim.claim_id}"><span class="claim-id">${escapeHTML(claim.claim_id)}</span><span class="claim-employee">${escapeHTML(claim.employee_id || "—")} / ${escapeHTML(claim.grade || "—")}</span><span class="claim-categoryline">${categorySticker(claim.category)}<span class="claim-category">${escapeHTML(claim.category || "uncategorized")}</span></span><span class="money">${escapeHTML(money(claim.amount))}</span></button>`).join("") || `<div style="padding:16px;color:#77869a">No claims in this filter.</div>`;
+      $("#claimList").querySelectorAll(".claim-row").forEach((button) => button.addEventListener("click", () => selectClaim(button.dataset.id)));
+    }
+    function findReceiptLine(field, claim) {
+      const map = {
+        vendor: /vendor|merchant|supplier/i, bill_date: /bill date|invoice date|date/i, bill_number: /bill number|invoice number|receipt no/i,
+        amount: /total amount|grand total|amount|total/i, category: new RegExp((claim.category || "category").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), gst_number: /gstin|gst no|gst number/i
+      };
+      const lines = String(claim.raw_text || "").split(/\r?\n/);
+      if (field === "gst_number" && claim.gst_number) return lines.findIndex((line) => line.toUpperCase().includes(String(claim.gst_number).toUpperCase()));
+      if (field === "amount" && claim.amount !== undefined && claim.amount !== null) {
+        const exact = lines.findIndex((line) => line.includes(String(claim.amount)) && /total|amount|subtotal/i.test(line));
+        if (exact >= 0) return exact;
+      }
+      return lines.findIndex((line) => map[field]?.test(line));
+    }
+    function highlightField(field) {
+      if (!state.selected) return;
+      const matchIndex = findReceiptLine(field, state.selected);
+      if (matchIndex < 0) { toast(`No matching ${field.replaceAll("_", " ")} line found on the receipt.`); return; }
+      document.querySelectorAll(".receipt-line").forEach((line) => line.classList.remove("highlight"));
+      const target = document.querySelector(`.receipt-line[data-line="${matchIndex}"]`);
+      if (target) { target.classList.add("highlight"); target.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      $("#evidenceNote").textContent = `Evidence linked / ${field.replaceAll("_", " ")} / line ${String(matchIndex + 1).padStart(2, "0")}`;
+    }
+    function renderReceipt(claim) {
+      const lines = String(claim.raw_text || "No raw receipt transcription is attached.").split(/\r?\n/);
+      $("#receiptText").innerHTML = lines.map((line, index) => `<div class="receipt-line" data-line="${index}"><span class="line-number">${String(index + 1).padStart(2, "0")}</span><span class="line-text">${escapeHTML(line) || " "}</span></div>`).join("");
+      const receipt = $("#receiptText");
+      receipt.classList.remove("fade-slide-in");
+      void receipt.offsetWidth;
+      receipt.classList.add("fade-slide-in");
+    }
+    function gstinStatus(value) {
+      if (!value) return { valid: false, label: "NOT PRESENT" };
+      const gstin = String(value).toUpperCase();
+      const format = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9]Z[0-9]$/.test(gstin);
+      if (!format) return { valid: false, label: `${gstin.length} CHARS / INVALID FORMAT` };
+      const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"; let factor = 2; let total = 0;
+      for (const char of [...gstin.slice(0, 14)].reverse()) { const product = alphabet.indexOf(char) * factor; total += Math.floor(product / 36) + product % 36; factor = factor === 2 ? 1 : 2; }
+      const valid = alphabet[(36 - total % 36) % 36] === gstin[14];
+      return { valid, label: valid ? "15 CHAR / CHECKSUM OK" : "15 CHAR / CHECKSUM FAIL" };
+    }
+    function decisionFor(claim) {
+      if (state.live?.claim_id === claim.claim_id) return state.live.verdict;
+      const decision = claimVerdict(claim);
+      return { decision, rule_number: claimRule(claim), reason: claim.reason || claim.audit_reason || `Ground-truth label from ${claimRule(claim)}.` };
+    }
+    function ruleClause(rule) {
+      return policyClauses()[rule] || { title: "Clause unavailable", body: "This rule is not defined in the loaded policy text." };
+    }
+    function paintVerdict(claim) {
+      const verdict = decisionFor(claim);
+      const decision = verdict.decision || "needs_more_info";
+      const stamp = $("#verdictStamp");
+      stamp.className = `stamp ${decision}`;
+      const verdictLabel = decision === "approve" ? "APPROVED" : decision === "reject" ? "REJECTED" : "NEEDS MORE INFO";
+      stamp.innerHTML = `${verdictSticker(decision)}<span>${verdictLabel}</span>`;
+      if (decision === "approve" && state.lastCelebratedClaim !== claim.claim_id) {
+        state.lastCelebratedClaim = claim.claim_id;
+        burstConfetti();
+      }
+      $("#verdictRule").textContent = verdict.rule_number || claimRule(claim);
+      $("#ruleCode").textContent = verdict.rule_number || claimRule(claim);
+      const clause = ruleClause(verdict.rule_number || claimRule(claim));
+      $("#ruleTitle").textContent = clause.title;
+      $("#ruleClause").textContent = clause.body || "Clause text unavailable.";
+      $("#verdictReason").textContent = verdict.reason || "Decision from the development set ground truth.";
+      $("#ruleClause").onclick = () => highlightField(fieldForRule(verdict.rule_number || claimRule(claim)));
+    }
+    function fieldForRule(rule) { return ({ R3: "amount", R4: "category", R5: "vendor", R6: "amount", R8: "gst_number", R10: "amount", R2: "bill_number", R7: "bill_number", R9: "bill_date" })[rule] || "bill_date"; }
+    function mealSpend(claim) {
+      const dateValue = claim.bill_date;
+      const group = state.claims.filter((item) => item.category === "meal" && item.employee_id === claim.employee_id && item.bill_date === dateValue && item.claim_id !== claim.claim_id);
+      if (claim.category === "meal") group.push(claim);
+      const receipts = new Map();
+      for (const item of group) {
+        const key = [item.vendor, item.bill_number, item.bill_date, item.amount].join("|");
+        receipts.set(key, Number(item.amount) || 0);
+      }
+      return [...receipts.values()].reduce((sum, amount) => sum + amount, 0);
+    }
+    function isDuplicate(claim) {
+      return state.claims.some((item) => item.claim_id !== claim.claim_id && item.vendor === claim.vendor && item.bill_number === claim.bill_number && item.bill_date === claim.bill_date && Number(item.amount) === Number(claim.amount));
+    }
+    function renderClaim(claim) {
+      state.selected = claim;
+      state.live = state.live?.claim_id === claim.claim_id ? state.live : null;
+      renderQueue();
+      document.querySelectorAll(".trace-stage").forEach((stage) => {
+        stage.classList.remove("fade-slide-in");
+        void stage.offsetWidth;
+        stage.classList.add("fade-slide-in");
+      });
+      $("#evidenceTitle").textContent = claim.vendor || "Receipt evidence";
+      $("#evidenceSubtitle").textContent = `${claim.claim_id} / ${claim.employee_id || "employee —"} / ${claim.bill_date || "date unresolved"}`;
+      $("#categoryMark").innerHTML = `${categorySticker(claim.category)}<span>${escapeHTML(claim.category || "Unclassified")}</span>`;
+      $("#traceClaimId").textContent = claim.claim_id;
+      const meta = [["Claimant", `${claim.employee_id || "—"} / ${claim.grade || "—"}`], ["Bill date", claim.bill_date || "Unresolved"], ["Claimed", money(claim.amount)]];
+      $("#receiptMeta").innerHTML = meta.map(([label, value]) => `<div class="meta-cell"><div class="meta-label">${escapeHTML(label)}</div><div class="meta-value">${escapeHTML(value)}</div></div>`).join("");
+      renderReceipt(claim);
+      const fields = [
+        ["vendor", "Vendor", claim.vendor], ["bill_date", "Bill date", claim.bill_date], ["bill_number", "Bill number", claim.bill_number],
+        ["amount", "Amount", claim.amount === null ? null : money(claim.amount)], ["category", "Category", claim.category], ["gst_number", "GSTIN", claim.gst_number]
+      ];
+      $("#fieldGrid").innerHTML = fields.map(([key, label, value]) => `<button class="field" type="button" data-field="${key}" title="Locate ${label} on receipt"><span class="field-key">${label}</span><span class="field-value ${value === null || value === undefined || value === "" ? "empty" : ""}">${escapeHTML(text(value, "Missing"))}</span></button>`).join("");
+      $("#fieldGrid").querySelectorAll(".field").forEach((button) => button.addEventListener("click", () => highlightField(button.dataset.field)));
+      const gst = gstinStatus(claim.gst_number);
+      $("#gstBadge").textContent = gst.label;
+      $("#gstBadge").className = `pill ${gst.valid ? "good" : (Number(claim.amount) >= 2500 ? "bad" : "warn")}`;
+      const missing = claim.missing_fields || [];
+      $("#missingFields").textContent = missing.length ? missing.join(" · ") : "None reported";
+      $("#missingFields").className = `pill ${missing.length ? "warn" : "good"}`;
+      const spend = mealSpend(claim); const percent = Math.min(100, spend / 800 * 100);
+      $("#mealMetric").textContent = `${money(spend)} / ${money(800)}`;
+      $("#mealMeter").style.width = `${percent}%`;
+      $("#mealMeter").classList.toggle("over", spend > 800);
+      $("#mealCaption").textContent = claim.category === "meal" ? `${claim.employee_id} / ${claim.bill_date} / ${spend > 800 ? "cap exceeded" : "within daily cap"}` : "Daily employee meal aggregate for this record";
+      const duplicate = isDuplicate(claim);
+      $("#indexKey").textContent = `(${claim.vendor || "?"}, ${claim.bill_number || "?"}, ${claim.bill_date || "?"}, ${claim.amount ?? "?"})`;
+      $("#duplicateBadge").textContent = duplicate ? "COLLISION DETECTED" : "UNIQUE";
+      $("#duplicateBadge").className = `pill ${duplicate ? "bad" : "good"}`;
+      $("#extractMode").textContent = state.live?.extraction_mode || "Dataset record";
+      paintVerdict(claim);
+      $("#baselineDecision").textContent = state.live?.baseline?.verdict?.decision || claimVerdict(claim).replaceAll("_", " ").toUpperCase();
+      $("#baselineRule").textContent = state.live?.baseline?.verdict?.rule_number || claimRule(claim);
+      $("#evidenceNote").textContent = "Select an extracted field or cited rule to locate its source";
+    }
+    function selectClaim(id) { const claim = state.claims.find((item) => item.claim_id === id); if (claim) renderClaim(claim); }
+    function setFilter(filter) {
+      state.filter = filter;
+      document.querySelectorAll(".filter-button").forEach((button) => button.classList.toggle("active", button.dataset.filter === filter));
+      renderKpis();
+      renderQueue();
+    }
+    function applyLiveResult(result, claimId, rawText) {
+      const fields = result.extraction || {};
+      const liveClaim = { ...fields, claim_id: claimId, raw_text: rawText, decision: result.verdict?.decision, rule_number: result.verdict?.rule_number, reason: result.verdict?.reason, missing_fields: fields.missing_fields || [] };
+      state.live = { ...result, claim_id: claimId };
+      state.claims = [liveClaim, ...state.claims.filter((claim) => claim.claim_id !== claimId)];
+      renderClaim(liveClaim);
+      $("#extractMode").textContent = result.extraction_mode || "Live extraction";
+    }
+    function openDrawer() {
+      const claim = state.selected;
+      $("#liveText").value = claim?.raw_text || "Vendor: \nBill Number: \nBill Date: \nEmployee ID: \nAmount: \nCategory: meal\nGSTIN: ";
+      $("#liveGrade").value = claim?.grade || "G3";
+      $("#livePurpose").value = claim?.trip_purpose || "Business";
+      $("#liveDate").value = claim?.bill_date || "";
+      $("#liveAmount").value = claim?.amount ?? "";
+      $("#drawerScrim").hidden = false;
+      $("#liveText").focus();
+    }
+    function closeDrawer() { $("#drawerScrim").hidden = true; $("#openDrawer").focus(); }
+    async function evaluateLive(event) {
+      event.preventDefault();
+      const rawText = $("#liveText").value.trim();
+      if (!rawText) { toast("Paste receipt text before evaluating."); return; }
+      const button = $("#evaluateButton"); button.classList.add("loading"); button.textContent = "Evaluating…";
+      const claimId = `LIVE-${new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 12)}`;
+      const context = { grade: $("#liveGrade").value, trip_purpose: $("#livePurpose").value, travel_dates: state.selected?.travel_dates || [] };
+      if ($("#liveDate").value) context.bill_date = $("#liveDate").value;
+      const amountValue = $("#liveAmount").value;
+      if (amountValue !== "") context.amount = Number(amountValue);
+      try {
+        const response = await fetch("/api/evaluate-live", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ claim_id: claimId, raw_text: rawText, context, exclude_claim_id: state.selected?.claim_id }) });
+        if (!response.ok) throw new Error((await response.json()).error || `Request failed (${response.status})`);
+        const result = await response.json();
+        applyLiveResult(result, claimId, rawText);
+        closeDrawer(); toast(`Live claim evaluated / ${result.verdict.decision.replaceAll("_", " ")}`);
+      } catch (error) {
+        toast(`Live evaluation unavailable: ${error.message}`);
+      } finally { button.classList.remove("loading"); button.innerHTML = `Evaluate claim <span aria-hidden="true">→</span>`; }
+    }
+    async function boot() {
+      $("#deskClock").textContent = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "medium", hour12: false }).format(new Date());
+      setInterval(() => { $("#deskClock").textContent = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "medium", hour12: false }).format(new Date()); }, 1000);
+      state.claims = FALLBACK_CLAIMS;
+      try {
+        const response = await fetch("/api/dev-claims", { cache: "no-store" });
+        if (!response.ok) throw new Error("local server not reachable");
+        const data = await response.json();
+        state.claims = Array.isArray(data.claims) && data.claims.length ? data.claims : FALLBACK_CLAIMS;
+        state.policy = data.policy || FALLBACK_POLICY;
+        state.online = true;
+        $("#connectionStatus").textContent = "Local server";
+        $("#connectionStatus").classList.add("online");
+      } catch (_) {
+        $("#connectionStatus").textContent = location.protocol === "file:" ? "Offline sample" : "Fallback sample";
+      }
+      state.devClaims = state.claims.slice();
+      state.devCount = state.devClaims.length;
+      renderQueue();
+      if (state.claims.length) renderClaim(state.claims[0]);
+      document.querySelectorAll(".filter-button").forEach((button) => button.addEventListener("click", () => setFilter(button.dataset.filter)));
+      document.querySelectorAll(".kpi-pill").forEach((button) => button.addEventListener("click", () => setFilter(button.dataset.kpi)));
+      $("#openDrawer").addEventListener("click", openDrawer);
+      $("#closeDrawer").addEventListener("click", closeDrawer);
+      $("#drawerScrim").addEventListener("click", (event) => { if (event.target === $("#drawerScrim")) closeDrawer(); });
+      $("#liveForm").addEventListener("submit", evaluateLive);
+      $("#loadSelected").addEventListener("click", () => { const claim = state.selected; if (!claim) return; $("#liveText").value = claim.raw_text || ""; $("#liveGrade").value = claim.grade || "G3"; $("#livePurpose").value = claim.trip_purpose || "Business"; $("#liveDate").value = claim.bill_date || ""; $("#liveAmount").value = claim.amount ?? ""; });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("#drawerScrim").hidden) closeDrawer(); });
+    }
+    boot();
+  </script>
+</body>
+</html>
