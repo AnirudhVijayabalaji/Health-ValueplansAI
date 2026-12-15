@@ -9,10 +9,12 @@ from __future__ import annotations
 import os
 import subprocess
 import time
+from pathlib import Path
 from typing import Any, Callable
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi import Body, Depends, FastAPI, HTTPException, status
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from pymongo.database import Database
 
@@ -168,6 +170,53 @@ app = FastAPI(
     description="Track A (LLM / RAG) Expense Claim Checker backed by MongoDB (Member 2).",
     version=os.getenv("APP_VERSION", "0.1.0"),
 )
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def root_workbench() -> HTMLResponse:
+    """Serve the Expense Audit Workbench UI at /."""
+    html_path = Path(__file__).resolve().parent.parent / "static" / "index.html"
+    if html_path.exists():
+        return HTMLResponse(html_path.read_text(encoding="utf-8"))
+    return HTMLResponse("<h1>Expense Claim Checker API</h1><p>Visit <a href='/docs'>/docs</a>.</p>")
+
+
+@app.get("/api/dev-claims", include_in_schema=False)
+def api_dev_claims() -> dict[str, Any]:
+    from src.ui_server import evaluate_batch_claims, load_dev_claims, load_policy
+    batch = evaluate_batch_claims(load_dev_claims(), fast_offline=True)
+    return {
+        "claims": batch["claims"],
+        "policy": load_policy(),
+        "eval_summary": {
+            "total": batch["total"],
+            "labelled": batch["labelled"],
+            "correct": batch["correct"],
+            "accuracy": batch["accuracy"],
+            "error_buckets": batch["error_buckets"],
+        },
+    }
+
+
+@app.post("/api/evaluate-live", include_in_schema=False)
+def api_evaluate_live(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    from src.ui_server import evaluate_live
+    return evaluate_live(payload)
+
+
+@app.post("/api/evaluate-batch", include_in_schema=False)
+def api_evaluate_batch(payload: Any = Body(...)) -> dict[str, Any]:
+    from src.ui_server import evaluate_batch_claims
+    claims = payload.get("claims") if isinstance(payload, dict) else payload
+    if not isinstance(claims, list):
+        raise HTTPException(status_code=400, detail="Expected a JSON list of claims or {'claims': [...]}.")
+    return evaluate_batch_claims(claims)
+
+
+@app.get("/api/mongo-essentials", include_in_schema=False)
+def api_mongo_essentials() -> dict[str, Any]:
+    from src.ui_server import get_mongo_essentials
+    return get_mongo_essentials()
 
 
 @app.get("/health", response_model=HealthResponse, tags=["system"])
