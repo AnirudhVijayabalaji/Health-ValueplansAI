@@ -1,42 +1,83 @@
 # Expense Claim Checker (Track A: LLM / RAG)
 
-Three-member modular system (`extract_claim() -> check_and_record_bill() -> decide_claim() -> save_decision_audit()`), using **MongoDB** for the Member 2 data & API layer.
+> **Live Deployment (Render):** _Add your live Render URL here (check `/health` and `/version` for the latest pre-freeze commit)_
 
-## Quick Start (Member 2 — MongoDB + FastAPI)
-1. Copy env template (never commit `.env`):
-   ```bash
+An end-to-end, production-grade expense claim auditor (`extract_claim() -> check_and_record_bill() -> decide_claim() -> save_decision_audit()`) built with **FastAPI**, **MongoDB**, **Okapi BM25 Policy RAG**, and **Groq (`openai/gpt-oss-120b` / `20b` fallback)**, plus an interactive **Audit Workbench UI** at `/`.
+
+---
+
+## Approach
+1. **Level 1 Extraction (`src/extract.py`):** Parses raw bill text into a Pydantic `ExtractedClaim` (`vendor`, `bill_date`, `bill_number`, `amount`, `category`, `gst_number`, `missing_fields`) with regex fallback.
+2. **Deterministic DB Checks (`db/queries.py`):** Enforces duplicate detection via a unique composite index `(vendor, bill_number, bill_date, amount)` and computes employee-day meal totals using a MongoDB aggregation pipeline (`$match` + `$group`).
+3. **Policy RAG (`src/rag_policy.py`):** Chunks numbered policy rules (`policy/policy_v1.md` or dynamically uploaded `.md`/`.txt`/`.pdf` policies) and retrieves top-$k$ rules via zero-dependency **Okapi BM25**.
+4. **Neuro-Symbolic Decision Engine (`src/decide.py`):** Applies deterministic SQL/schema guardrails first (duplicates, missing fields, GSTIN format, meal cap with `pre_approved` override, travel window, prohibited categories, cab vendors, line-item math, grade hotel caps), followed by constrained Groq LLM reasoning and deterministic fallback.
+
+---
+
+## Quick Start (Fresh Clone)
+
+1. **Configure environment** (never commit `.env`):
+   ```powershell
    cp .env.example .env
+   # Add your GROQ_API_KEY inside .env (set USE_MOCK_DB=true if running without MongoDB)
    ```
-2. Install pinned dependencies:
-   ```bash
+2. **Install pinned dependencies:**
+   ```powershell
    pip install -r requirements.txt
    ```
-3. Start MongoDB (`docker compose up -d mongodb`) or set `USE_MOCK_DB=true` in `.env` for offline `mongomock`.
-4. Run the FastAPI service:
-   ```bash
-   uvicorn src.api:app --reload --port 8000
-   ```
-5. Run tests:
-   ```bash
-   pytest -v tests/test_db_api.py
-   ```
-6. Run 50k-row index plan benchmark (against live MongoDB for `COLLSCAN` vs `IXSCAN` `executionStats`):
-   ```bash
+3. **Start MongoDB & load 50,000-row history + indexes:**
+   ```powershell
+   docker compose up -d mongodb
    python -m db.benchmark_plans --rows 50000
    ```
+4. **Run the API & Audit Workbench UI:**
+   ```powershell
+   uvicorn src.api:app --reload --port 8000
+   ```
+   * **Audit Workbench UI:** `http://127.0.0.1:8000/` (drag-and-drop datasets & policies, Decision Accuracy KPI, CSV export, MongoDB Essentials drawer)
+   * **OpenAPI / Swagger Docs:** `http://127.0.0.1:8000/docs` (`GET /health`, `GET /version`, `POST /evaluate`)
+5. **Run all automated tests & batch evaluation:**
+   ```powershell
+   python -m pytest -v
+   python -m src.evaluate --input data/dev.json --policy policy/policy_v1.md --output data/dev_predictions.csv
+   python -m src.evaluate --input data/sealed_test.json --policy policy/policy_v1.md --output data/predictions.csv
+   ```
 
-## 50k-Row MongoDB Query Plan Results (`python -m db.benchmark_plans --rows 50000`)
-Measured on MongoDB 9.0.9 across 50,000 synthetic claims:
-- `duplicate_bill_lookup`: `COLLSCAN` (50,000 docs, 146 ms) -> `IXSCAN` (1 doc, 15 ms)
-- `daily_meal_aggregation`: `COLLSCAN` (50,000 docs, 83 ms) -> `IXSCAN` (12 docs, 8 ms)
-- `employee_history_lookup`: `COLLSCAN` (50,000 docs, 116 ms) -> `IXSCAN` (100 docs, 0 ms)
+---
+
+## Results
+* **Automated Test Suite (`python -m pytest -v`):** **37 / 37 passed**
+* **Full Synthetic Set (`data/all_claims.json`, 100 claims):** **99.0% Decision Accuracy (`99/100`)**
+* **Dev Split (`data/dev.json`, 70 claims):** **94.29% Decision Accuracy (`66/70`)**
+
+---
+
+## Schema, Index Rationale & 50k Query Plans
+* **Why MongoDB:** Expense bills arrive with semi-structured, vendor-varying fields and missing attributes; MongoDB `$jsonSchema` validation protects required types/enums while allowing flexible metadata and fast schema evolution (e.g., kickoff `pre_approved` field without table rewrites).
+* **Measured on MongoDB 9.0.9 across 50,000 synthetic claims (`python -m db.benchmark_plans --rows 50000`):**
+  * `duplicate_bill_lookup`: `COLLSCAN` (50,000 docs, 146 ms) $\rightarrow$ `IXSCAN` (1 doc, 15 ms)
+  * `daily_meal_aggregation`: `COLLSCAN` (50,000 docs, 83 ms) $\rightarrow$ `IXSCAN` (12 docs, 8 ms)
+  * `employee_history_lookup`: `COLLSCAN` (50,000 docs, 116 ms) $\rightarrow$ `IXSCAN` (100 docs, 0 ms)
+
+---
+
+## Known Limitations
+* Evaluating `dev.json` standalone in batch mode cannot detect a duplicate if its original pair was placed in `sealed_test.json` (2 pairs in `dev.json`).
+* Uploading `.pdf` policies via `/api/upload-policy` requires `pymupdf`; `.md` and `.txt` policies work natively.
+* Rapid uncached batches on Groq's free tier may hit `429 Too Many Requests`, triggering automatic fallback to `openai/gpt-oss-20b` and deterministic rules.
+
+---
 
 ## Documentation
-- [Data Model & MongoDB Design](docs/data_model.md) (Member 2)
-- [API Specification](docs/api.md) (Member 2)
-- [Local Runbook](docs/runbook.md) (Member 2)
+* [System Architecture](docs/architecture.md)
+* [Evaluation & Error Analysis Report](docs/eval_report.md)
+* [Data Model & MongoDB Design](docs/data_model.md)
+* [API Specification](docs/api.md) & [Local Runbook](docs/runbook.md)
+* [Synthetic Data Spec](DATA.md) & [AI Usage Log](AI_USAGE.md)
 
-## Member Ownership
-- **M1**: Policy authoring, synthetic dataset & split, Level 1 extraction (`src/extract.py`), baseline (`src/baseline.py`)
-- **M2**: MongoDB schema/validators (`db/schema.py`, `db/init_mongo.js`), indexes (`db/indexes.py`), queries & contracts (`db/queries.py`), 50k query benchmark (`db/benchmark_plans.py`), FastAPI (`src/api.py`), tests (`tests/test_db_api.py`), docs
-- **M3**: Policy RAG (`src/rag_policy.py`), Level 2 decision engine (`src/decide.py`), evaluation (`src/evaluate.py`), reports
+---
+
+## Team Ownership
+* **M1 (Data, Extraction & Baseline):** `policy/policy_v1.md`, `data/generate_claims.py`, `data/generate_history.py`, `data/split_data.py`, `src/extract.py`, `src/baseline.py`, `tests/test_extract.py`, `DATA.md`.
+* **M2 (MongoDB, Queries & FastAPI):** `docker-compose.yml`, `Dockerfile`, `.env.example`, `requirements.txt`, `db/schema.py`, `db/init_mongo.js`, `db/indexes.py`, `db/queries.py`, `db/benchmark_plans.py`, `src/api.py`, `tests/test_db_api.py`, `docs/data_model.md`, `docs/api.md`, `docs/runbook.md`.
+* **M3 (Policy RAG, Decision Engine, UI & Eval):** `src/rag_policy.py`, `src/decide.py`, `src/evaluate.py`, `src/ui_server.py`, `static/index.html`, `data/predictions.csv`, `tests/test_decide_eval.py`, `docs/architecture.md`, `docs/eval_report.md`, `AI_USAGE.md`.
