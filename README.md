@@ -2,6 +2,10 @@
 
 Three-member modular system (`extract_claim() -> check_and_record_bill() -> decide_claim() -> save_decision_audit()`), using **MongoDB** for the Member 2 data & API layer.
 
+## Why This Stack (Member 2)
+- **MongoDB (`pymongo` + `mongomock`) over PostgreSQL/SQLite**: Fits nested, semi-structured LLM-extracted claims (`travel_dates`, `missing_fields`, optional kickoff fields like `pre_approved`) natively while still enforcing `$jsonSchema` constraints, partial unique duplicate-bill indexes, and 50k-row `IXSCAN` aggregations—plus `mongomock` enables instant offline CI testing. See [Data Model & MongoDB Design](docs/data_model.md#2-tool--technology-rationale).
+- **FastAPI over Flask/Django**: Lean 3-endpoint service with automatic Pydantic contract validation and `/docs` OpenAPI generation without Django's ORM/UI overhead. See [API Specification](docs/api.md#why-fastapi-over-flask-or-django).
+
 ## Quick Start (Member 2 — MongoDB + FastAPI)
 1. Copy env template (never commit `.env`):
    ```bash
