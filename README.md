@@ -8,7 +8,7 @@
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Pytest](https://img.shields.io/badge/Pytest-37%20Passed-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
 
-> **Live Deployment (Render):** **[https://your-render-app.onrender.com](https://your-render-app.onrender.com)** *(replace with your live Render URL)*
+> **Live Deployment (Render):** **[Live URL](https://health-valueplansai.onrender.com/)** 
 > * **Workbench UI:** `/` · **Swagger API:** `/docs` · **Health:** `/health` · **Version (SHA + Model):** `/version`
 
 ### Team Contribution Split
