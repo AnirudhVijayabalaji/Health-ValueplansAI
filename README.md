@@ -2,6 +2,13 @@
 
 > **Live Deployment (Render):** _Add your live Render URL here (check `/health` and `/version` for the latest pre-freeze commit)_
 
+### Team Contribution Split
+| Member | Role & Ownership | Contribution |
+| :--- | :--- | :---: |
+| **Member 1 (M1)** | Policy authoring, synthetic dataset & split, Level 1 extraction (`extract.py`), baseline (`baseline.py`) | **33.3%** |
+| **Member 2 (M2)** | MongoDB schema/validators, indexes, aggregation queries, 50k benchmark, FastAPI (`api.py`) & DB docs | **33.3%** |
+| **Member 3 (M3)** | Policy RAG (`rag_policy.py`), Neuro-Symbolic + Groq decision engine (`decide.py`), eval (`evaluate.py`), UI & reports | **33.3%** |
+
 An end-to-end, production-grade expense claim auditor (`extract_claim() -> check_and_record_bill() -> decide_claim() -> save_decision_audit()`) built with **FastAPI**, **MongoDB**, **Okapi BM25 Policy RAG**, and **Groq (`openai/gpt-oss-120b` / `20b` fallback)**, plus an interactive **Audit Workbench UI** at `/`.
 
 ---
