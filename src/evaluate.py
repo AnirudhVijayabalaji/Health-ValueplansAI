@@ -38,10 +38,28 @@ def evaluate_dataset(
     correct = 0
     error_buckets: Dict[str, int] = {}
 
-    seen_bills: set = set()
-    meal_totals: Dict[tuple, float] = {}
-    meal_counts: Dict[tuple, int] = {}
+    # Pre-compute employee-day meal totals (deduplicated by bill) so batch & UI meal meters stay consistent
+    day_meal_totals: Dict[tuple, float] = {}
+    day_meal_counts: Dict[tuple, int] = {}
+    counted_meal_bills: set = set()
+    for item in dataset:
+        c = item.get("claim", item)
+        if "sql_check" in item:
+            continue
+        emp_id = c.get("employee_id")
+        b_num = c.get("bill_number")
+        b_date = c.get("bill_date")
+        amt = c.get("amount")
+        cat = str(c.get("category") or "").lower()
+        if "meal" in cat and amt is not None and b_date:
+            m_key = (emp_id, b_num, b_date, amt)
+            if m_key not in counted_meal_bills:
+                counted_meal_bills.add(m_key)
+                d_key = (emp_id, b_date)
+                day_meal_totals[d_key] = day_meal_totals.get(d_key, 0.0) + float(amt)
+                day_meal_counts[d_key] = day_meal_counts.get(d_key, 0) + 1
 
+    seen_bills: set = set()
     total_items = len(dataset)
     for idx, item in enumerate(dataset, start=1):
         claim = item.get("claim", item)
@@ -52,22 +70,16 @@ def evaluate_dataset(
             b_num = claim.get("bill_number")
             b_date = claim.get("bill_date")
             amt = claim.get("amount")
-            cat = str(claim.get("category") or "").lower()
             bill_key = (emp_id, b_num, b_date, amt)
             is_dup = bool(b_num and b_date and amt is not None and bill_key in seen_bills)
             if b_num and b_date and amt is not None:
                 seen_bills.add(bill_key)
             meal_key = (emp_id, b_date)
-            prior_meal = meal_totals.get(meal_key, 0.0)
-            prior_cnt = meal_counts.get(meal_key, 0)
-            if not is_dup and "meal" in cat and amt is not None and b_date:
-                meal_totals[meal_key] = prior_meal + float(amt)
-                meal_counts[meal_key] = prior_cnt + 1
             sql_check = {
                 "is_duplicate": is_dup,
                 "duplicate_bill_id": b_num if is_dup else None,
-                "daily_meal_total": prior_meal,
-                "prior_claims_count": prior_cnt,
+                "daily_meal_total": day_meal_totals.get(meal_key, 0.0),
+                "prior_claims_count": max(0, day_meal_counts.get(meal_key, 0) - 1),
             }
         result = decide_claim(claim, sql_check, rag=rag, policy_path=policy_path)
         predictions.append(result)

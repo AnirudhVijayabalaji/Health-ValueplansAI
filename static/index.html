@@ -576,8 +576,16 @@
     function toast(message) { const el = $("#toast"); el.textContent = message; el.hidden = false; clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => { el.hidden = true; }, 3400); }
     function policyClauses() {
       const clauses = {};
-      for (const match of state.policy.matchAll(/^##\s+(R\d+)\.\s*(.+?)\s*\n([\s\S]*?)(?=^##\s+R\d+\.|\s*^---|\s*^## Kickoff|$)/gm)) {
-        clauses[match[1]] = { title: match[2].trim(), body: match[3].trim().replace(/\n+/g, " ") };
+      const re = /^(?:#{1,3}\s*)?(?:(Rule\s+\d+(?:\.\d+)?)\s*:\s*|(R\d+)\.\s*)(.+?)\s*\r?\n([\s\S]*?)(?=^(?:#{1,3}\s*)?(?:Rule\s+\d+|R\d+\.)|\s*^---|\s*^## Kickoff|$)/gm;
+      for (const match of state.policy.matchAll(re)) {
+        const key = (match[1] || match[2]).trim();
+        const entry = { title: match[3].trim(), body: match[4].trim().replace(/\n+/g, " ") };
+        clauses[key] = entry;
+        const num = key.match(/\d+(?:\.\d+)?/)?.[0];
+        if (num) {
+          clauses[`Rule ${num}`] = entry;
+          clauses[`R${num}`] = entry;
+        }
       }
       return clauses;
     }
