@@ -29,7 +29,7 @@
     }
     * { box-sizing: border-box; }
     html, body { height: 100%; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 13px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 15px; }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; }
     .mono, .money, .rule-code, .stamp, .metric-value, .receipt, .claim-id, .timestamp { font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -212,106 +212,112 @@
     .brand-mark { width: 50px; height: 50px; border: 0; transform: none; }
     .mascot svg { width: 50px; height: 50px; overflow: visible; animation: mascot-bob 3s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(79,70,229,.13)); }
     .brand-title { color: #172033; font-size: 15px; letter-spacing: 0; }
-    .brand-subtitle { color: #7b8798; font: 9px var(--mono); letter-spacing: .07em; }
-    .top-meta { gap: 16px; }
-    .connection { padding: 7px 10px; border: 1px solid #dce5ef; border-radius: 999px; background: #f8fafc; font-size: 9px; }
+    .brand-title { font-size: 16px; font-weight: 700; line-height: 1.15; }
+    .brand-subtitle { color: #7b8798; font: 11px var(--mono); letter-spacing: .07em; }
+    .top-meta { gap: 14px; }
+    .connection { padding: 7px 11px; border: 1px solid #dce5ef; border-radius: 999px; background: #f8fafc; font-size: 11px; }
     .connection::before { box-shadow: 0 0 0 3px rgba(217,119,6,.12); }
     .connection.online::before { box-shadow: 0 0 0 3px rgba(16,185,129,.14); }
-    .clock { font: 10px var(--mono); }
-    .primary-button { min-height: 38px; border: 1px solid var(--brand); border-radius: 11px; padding: 0 15px; color: #fff; background: var(--brand); box-shadow: 0 5px 13px rgba(79,70,229,.18); transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .clock { font: 12px var(--mono); }
+    .primary-button { min-height: 38px; border: 1px solid var(--brand); border-radius: 11px; padding: 0 15px; font-size: 13px; color: #fff; background: var(--brand); box-shadow: 0 5px 13px rgba(79,70,229,.18); transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
     .primary-button:hover { transform: translateY(-1px); color: #fff; background: #4338ca; box-shadow: 0 8px 18px rgba(79,70,229,.25); }
     .primary-button:focus-visible, .secondary-button:focus-visible, .icon-button:focus-visible, .filter-button:focus-visible, .kpi-pill:focus-visible, .claim-row:focus-visible, .field:focus-visible { outline: 3px solid rgba(79,70,229,.25); outline-offset: 2px; }
-    .overview { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px 10px; background: var(--paper); }
+    .overview { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 12px 20px 10px; background: var(--paper); }
     .kpi-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .kpi-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; border: 1px solid #e0e7f0; border-radius: 999px; padding: 4px 11px 4px 6px; color: #516074; background: #fff; box-shadow: 0 3px 10px rgba(15,23,42,.035); cursor: pointer; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+    .kpi-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; border: 1px solid #e0e7f0; border-radius: 999px; padding: 4px 12px 4px 6px; color: #516074; background: #fff; box-shadow: 0 3px 10px rgba(15,23,42,.035); cursor: pointer; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
     .kpi-pill:hover { transform: translateY(-1px); border-color: #b9c3f5; }
     .kpi-pill.active { border-color: #c7d2fe; color: #3730a3; background: #eef2ff; }
-    .kpi-count { display: grid; min-width: 24px; height: 24px; place-items: center; border-radius: 50%; color: #334155; background: #f1f5f9; font: 10px var(--mono); }
+    .kpi-count { display: grid; min-width: 26px; height: 26px; padding: 0 6px; place-items: center; border-radius: 999px; color: #334155; background: #f1f5f9; font: 12px var(--mono); font-weight: 700; }
     .kpi-pill[data-kpi="approve"] .kpi-count { color: #047857; background: #d1fae5; }
     .kpi-pill[data-kpi="reject"] .kpi-count { color: #be123c; background: #ffe4e6; }
     .kpi-pill[data-kpi="needs_more_info"] .kpi-count { color: #b45309; background: #fef3c7; }
-    .kpi-label { font-size: 10px; font-weight: 700; }
-    .helper-banner { display: flex; align-items: center; gap: 8px; max-width: 510px; margin: 0; color: #64748b; font-size: 10px; line-height: 1.45; }
+    .kpi-pill.accuracy-pill { cursor: default; border-color: #c7d2fe; background: #f8faff; }
+    .kpi-pill.accuracy-pill .kpi-count { color: #3730a3; background: #e0e7ff; }
+    .kpi-label { font-size: 12px; font-weight: 700; }
+    .drop-zone { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; padding: 5px 14px; border: 1.5px dashed #94a3b8; border-radius: 12px; background: #fff; color: #475569; font-size: 12px; font-weight: 600; cursor: pointer; transition: border-color .16s ease, background .16s ease, color .16s ease; }
+    .drop-zone:hover, .drop-zone.dragover { border-color: var(--brand); background: var(--brand-wash); color: #3730a3; }
+    .drop-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .helper-banner { display: flex; align-items: center; gap: 8px; max-width: 510px; margin: 0; color: #64748b; font-size: 12px; line-height: 1.45; }
     .helper-icon { display: grid; flex: 0 0 22px; height: 22px; place-items: center; border-radius: 8px; color: var(--brand); background: #eef2ff; }
-    .desk { grid-template-columns: minmax(230px, var(--rail)) minmax(320px, 1fr) minmax(340px, var(--trace)); gap: 12px; padding: 8px 16px 16px; }
+    .desk { grid-template-columns: minmax(245px, var(--rail)) minmax(320px, 1fr) minmax(355px, var(--trace)); gap: 12px; padding: 8px 16px 16px; }
     .queue, .evidence, .trace { border: 1px solid #e7edf4; border-radius: 17px; background: #fff; box-shadow: 0 8px 24px rgba(15, 23, 42, .06); }
     .queue { overflow: hidden; }
     .section-heading { padding: 16px 16px 12px; border-bottom: 1px solid #edf1f6; }
-    .eyebrow { color: #8090a3; font: 9px var(--mono); letter-spacing: .08em; }
+    .eyebrow { color: #8090a3; font: 11px var(--mono); letter-spacing: .08em; }
     .heading-row { align-items: center; margin-top: 6px; }
-    .heading-row h1, .heading-row h2 { color: #172033; font-size: 17px; }
-    .count { color: #8290a1; font: 10px var(--mono); }
-    .filter-strip { gap: 3px; padding: 9px 10px; border-bottom: 1px solid #edf1f6; }
-    .filter-button { border: 1px solid transparent; border-radius: 999px; padding: 6px 8px; color: #77869a; font: 8px var(--mono); }
+    .heading-row h1, .heading-row h2 { color: #172033; font-size: 19px; }
+    .count { color: #8290a1; font: 12px var(--mono); }
+    .filter-strip { gap: 4px; padding: 9px 10px; border-bottom: 1px solid #edf1f6; }
+    .filter-button { border: 1px solid transparent; border-radius: 999px; padding: 6px 9px; color: #77869a; font: 10px var(--mono); }
     .filter-button:hover, .filter-button.active { border-color: #c7d2fe; color: #4338ca; background: #eef2ff; }
     .claim-list { scrollbar-color: #cbd5e1 transparent; }
     .claim-row { gap: 5px 7px; padding: 11px 12px; border-bottom: 1px solid #f0f3f7; transition: background .16s ease, transform .16s ease; }
     .claim-row:hover { background: #f8faff; }
     .claim-row.selected { background: #f3f5ff; }
     .claim-row.selected::before { width: 3px; border-radius: 0 4px 4px 0; background: var(--brand); }
-    .claim-id { color: #263248; font-size: 10px; }
-    .claim-employee { color: #8793a3; font-size: 8px; }
-    .claim-category { color: #738197; font-size: 9px; }
-    .money { color: #28364d; font-size: 10px; }
+    .claim-id { color: #263248; font-size: 12px; }
+    .claim-employee { color: #8793a3; font-size: 10px; }
+    .claim-category { color: #738197; font-size: 11px; }
+    .money { color: #28364d; font-size: 12px; }
     .claim-categoryline { display: flex; align-items: center; gap: 5px; }
     .category-sticker { display: inline-grid; flex: 0 0 23px; width: 23px; height: 23px; place-items: center; border-radius: 8px; background: #f3f6ff; }
     .category-sticker svg { width: 21px; height: 21px; }
     .queue-foot { padding: 9px 13px; color: #8b97a7; border-top: 1px solid #edf1f6; font-size: 8px; }
     .evidence { overflow: hidden; }
     .evidence-header { align-items: center; padding: 16px 18px 13px; border-bottom: 1px solid #edf1f6; }
-    .evidence-title { color: #172033; font-size: 19px; }
-    .evidence-subtitle { color: #8995a5; font-size: 9px; }
-    .category-mark { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #e5eaf2; border-radius: 999px; padding: 4px 9px 4px 5px; color: #58677c; background: #fff; font: 9px var(--mono); }
+    .evidence-title { color: #172033; font-size: 21px; }
+    .evidence-subtitle { color: #8995a5; font-size: 11px; }
+    .category-mark { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #e5eaf2; border-radius: 999px; padding: 4px 10px 4px 6px; color: #58677c; background: #fff; font: 11px var(--mono); }
     .receipt-meta { border-bottom-color: #edf1f6; }
     .meta-cell { border-right-color: #edf1f6; }
-    .meta-label { color: #8b97a7; font-size: 8px; }
-    .meta-value { color: #334155; font: 10px var(--mono); }
+    .meta-label { color: #8b97a7; font-size: 10px; }
+    .meta-value { color: #334155; font: 12px var(--mono); }
     .receipt-wrap { margin: 12px; border: 1px solid #e9eef5; border-radius: 13px; padding: 18px 13px; background-color: #fbfcfe; background-image: linear-gradient(to right, transparent 0, transparent 47px, rgba(203,213,225,.46) 48px, transparent 49px), repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(226,232,240,.42) 32px); }
-    .receipt { color: #35445a; font-size: 11px; }
-    .line-number { color: #a3adba; font-size: 9px; }
+    .receipt { color: #35445a; font-size: 13px; }
+    .line-number { color: #a3adba; font-size: 11px; }
     .receipt-line.highlight .line-text { border-radius: 5px; background: #fff4c2; box-shadow: inset 0 -2px 0 #f4b740; }
-    .evidence-note { padding: 9px 17px; color: #8a96a5; border-top: 0; font-size: 8px; }
+    .evidence-note { padding: 9px 17px; color: #8a96a5; border-top: 0; font-size: 10px; }
     .evidence-note::before { height: 3px; border-radius: 99px; background: #f4b740; }
     .trace { overflow-y: auto; border: 1px solid #e7edf4; scrollbar-color: #cbd5e1 transparent; }
     .trace-top { padding: 15px 16px 13px; border-bottom: 1px solid #edf1f6; }
-    .trace-top h2 { color: #172033; font-size: 16px; }
-    .trace-id { color: #8995a5; font-size: 9px; }
-    .pipeline { gap: 5px; margin-top: 12px; color: #8190a3; font-size: 8px; }
+    .trace-top h2 { color: #172033; font-size: 18px; }
+    .trace-id { color: #8995a5; font-size: 11px; }
+    .pipeline { gap: 5px; margin-top: 12px; color: #8190a3; font: 10px var(--mono); }
     .pipeline-step { color: #4b5a70; }
     .trace-stage { padding: 13px 15px; border-bottom-color: #edf1f6; }
-    .stage-name { color: #26364c; font-size: 10px; }
-    .stage-number { border: 0; border-radius: 7px; color: #4f46e5; background: #eef2ff; font-size: 9px; }
-    .stage-tag { color: #97a2b1; font-size: 8px; }
+    .stage-name { color: #26364c; font-size: 12px; }
+    .stage-number { border: 0; border-radius: 7px; color: #4f46e5; background: #eef2ff; font-size: 11px; }
+    .stage-tag { color: #97a2b1; font-size: 10px; }
     .field-grid { gap: 6px; border: 0; }
-    .field { min-height: 51px; border: 1px solid #e7edf4; border-radius: 10px; padding: 8px; background: #fbfcfe; }
+    .field { min-height: 54px; border: 1px solid #e7edf4; border-radius: 10px; padding: 9px; background: #fbfcfe; }
     .field:hover { border-color: #c7d2fe; background: #f5f6ff; }
-    .field-key { color: #8996a8; font-size: 8px; }
-    .field-value { color: #334155; font-size: 9px; }
+    .field-key { color: #8996a8; font-size: 10px; }
+    .field-value { color: #334155; font-size: 11px; }
     .field-value.empty { color: var(--red); }
     .badge-row { margin-top: 9px; }
-    .micro-label { color: #8794a5; font-size: 8px; }
-    .pill { border: 1px solid #e2e8f0; border-radius: 999px; padding: 4px 8px; color: #53647b; background: #f8fafc; font-size: 8px; }
+    .micro-label { color: #8794a5; font-size: 10px; }
+    .pill { border: 1px solid #e2e8f0; border-radius: 999px; padding: 4px 9px; color: #53647b; background: #f8fafc; font-size: 10px; }
     .pill.good { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
     .pill.bad { color: #be123c; border-color: #fecdd3; background: #fff1f2; }
     .pill.warn { color: #b45309; border-color: #fde68a; background: #fffbeb; }
-    .meter-head { color: #44546a; font-size: 9px; }
+    .meter-head { color: #44546a; font-size: 11px; }
     .meter-track { height: 7px; overflow: hidden; border-radius: 99px; background: #e7edf4; }
     .meter-fill { border-radius: inherit; background: linear-gradient(90deg, #34d399, #10b981); }
     .meter-fill.over { background: linear-gradient(90deg, #fb7185, #e11d48); }
-    .meter-caption { color: #8793a3; font-size: 9px; }
-    .index-key { border: 1px dashed #cbd5e1; border-radius: 9px; color: #526178; background: #f8fafc; font-size: 8px; }
+    .meter-caption { color: #8793a3; font-size: 11px; }
+    .index-key { border: 1px dashed #cbd5e1; border-radius: 9px; color: #526178; background: #f8fafc; font-size: 10px; }
     .index-status { margin-top: 9px; }
-    .stamp { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; min-height: 57px; border: 1px solid; border-radius: 14px; padding: 7px 12px 7px 8px; font: 700 11px var(--sans); letter-spacing: .04em; transform: none; }
+    .stamp { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; min-height: 57px; border: 1px solid; border-radius: 14px; padding: 7px 12px 7px 8px; font: 700 13px var(--sans); letter-spacing: .04em; transform: none; }
     .stamp.approve { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
     .stamp.reject { color: #be123c; border-color: #fecdd3; background: #fff1f2; }
     .stamp.needs_more_info { color: #b45309; border-color: #fde68a; background: #fffbeb; }
     .verdict-art { width: 42px; height: 42px; flex: 0 0 42px; }
-    .verdict-reason { color: #4e5e74; font-size: 10px; }
+    .verdict-reason { color: #4e5e74; font-size: 12px; }
     details.rule-detail { border-top-color: #edf1f6; }
-    details.rule-detail summary { color: #34445a; font-size: 9px; }
+    details.rule-detail summary { color: #34445a; font-size: 11px; }
     .rule-code { color: var(--brand); }
-    .rule-clause { border-left-color: #a5b4fc; border-radius: 0 7px 7px 0; padding: 8px 10px; color: #5c6b7f; background: #f7f8ff; font-size: 9px; }
-    .baseline-line { color: #8793a3; font-size: 8px; }
+    .rule-clause { border-left-color: #a5b4fc; border-radius: 0 7px 7px 0; padding: 8px 10px; color: #5c6b7f; background: #f7f8ff; font-size: 11px; }
+    .baseline-line { color: #8793a3; font-size: 10px; }
     .baseline-line strong { color: #4c5c71; }
     .toast { border: 1px solid #dbe3ee; border-radius: 12px; color: #27364b; background: #fff; box-shadow: 0 8px 24px rgba(15,23,42,.12); }
     .drawer-scrim { background: rgba(36, 48, 69, .28); backdrop-filter: blur(3px); }
@@ -424,17 +430,26 @@
       <div class="top-meta">
         <span class="connection" id="connectionStatus">Local data</span>
         <span class="clock timestamp" id="deskClock"></span>
+        <button class="secondary-button" id="openMongoDrawer" style="min-height:38px;padding:0 13px;font-size:12px;font-weight:600;" type="button">🍃 MongoDB Essentials</button>
         <button class="primary-button" id="openDrawer"><span class="button-plus" aria-hidden="true">+</span> Test Live Claim</button>
       </div>
     </header>
     <section class="overview" aria-label="Queue summary">
       <div class="kpi-strip" role="group" aria-label="Filter by decision">
-        <button class="kpi-pill active" data-kpi="all" aria-label="Show all development claims"><span class="kpi-count" id="kpiDev">70</span><span class="kpi-label">Dev claims</span></button>
+        <button class="kpi-pill active" data-kpi="all" aria-label="Show all claims"><span class="kpi-count" id="kpiDev">70</span><span class="kpi-label">Claims</span></button>
         <button class="kpi-pill" data-kpi="approve" aria-label="Show approved claims"><span class="kpi-count" id="kpiApproved">0</span><span class="kpi-label">Approved</span></button>
         <button class="kpi-pill" data-kpi="reject" aria-label="Show rejected claims"><span class="kpi-count" id="kpiRejected">0</span><span class="kpi-label">Rejected</span></button>
         <button class="kpi-pill" data-kpi="needs_more_info" aria-label="Show claims needing more information"><span class="kpi-count" id="kpiNeedsInfo">0</span><span class="kpi-label">Needs info</span></button>
+        <div class="kpi-pill accuracy-pill" id="kpiAccuracyPill" title="Decision accuracy on labelled claims"><span class="kpi-count" id="kpiAccuracy">—</span><span class="kpi-label" id="kpiAccuracyLabel">Accuracy</span></div>
       </div>
-      <p class="helper-banner"><span class="helper-icon" aria-hidden="true">✦</span> Click a claim to inspect its receipt, or tap an extracted badge to find the matching line on the bill.</p>
+      <div class="drop-actions">
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Drop unlabelled or labelled JSON/JSONL dataset here">
+          <span aria-hidden="true">📂</span>
+          <span id="dropZoneText">Drop JSON / JSONL dataset here or click to upload</span>
+          <input type="file" id="datasetInput" accept=".json,.jsonl" hidden>
+        </div>
+        <button class="secondary-button" id="downloadCsvBtn" style="min-height:38px;padding:0 13px;font-size:12px;font-weight:600;" type="button">⬇ predictions.csv</button>
+      </div>
     </section>
     <main class="desk">
       <aside class="queue" aria-label="Claim queue">
@@ -511,6 +526,31 @@
       <footer class="drawer-foot"><button type="button" class="secondary-button" id="loadSelected">Load selected bill</button><button type="submit" form="liveForm" class="primary-button" id="evaluateButton">Evaluate claim <span aria-hidden="true">→</span></button></footer>
     </section>
   </div>
+  <div class="drawer-scrim" id="mongoScrim" hidden>
+    <section class="drawer" role="dialog" aria-modal="true" aria-labelledby="mongoDrawerTitle">
+      <header class="drawer-head"><div><div class="eyebrow">Database inspection / read-only</div><h2 id="mongoDrawerTitle">MongoDB Essentials</h2></div><button class="icon-button" id="closeMongoDrawer" aria-label="Close MongoDB drawer" title="Close">×</button></header>
+      <div class="drawer-form" id="mongoBody" style="overflow-y:auto;gap:14px;">
+        <div class="badge-row" style="margin-top:0;"><span class="micro-label">Mode &amp; DB</span><span id="mongoModePill" class="pill">—</span></div>
+        <div class="field-grid">
+          <div class="field"><span class="field-key">claims count</span><span class="field-value" id="mongoClaimsCount">—</span></div>
+          <div class="field"><span class="field-key">decision_audits count</span><span class="field-value" id="mongoAuditsCount">—</span></div>
+        </div>
+        <div>
+          <div class="micro-label" style="margin-bottom:6px;">Active Indexes on claims</div>
+          <div class="badge-row" id="mongoIndexes" style="margin-top:0;"></div>
+        </div>
+        <div>
+          <div class="micro-label" style="margin-bottom:6px;">Query Plan (employee_id = "E001")</div>
+          <pre class="index-key" id="mongoExplain" style="margin:0;white-space:pre-wrap;">—</pre>
+        </div>
+        <div>
+          <div class="micro-label" style="margin-bottom:6px;">Latest Sample Documents (claims)</div>
+          <pre class="index-key" id="mongoSamples" style="margin:0;max-height:220px;overflow:auto;white-space:pre-wrap;">—</pre>
+        </div>
+      </div>
+      <footer class="drawer-foot"><button type="button" class="secondary-button" id="refreshMongoBtn">↻ Refresh</button><button type="button" class="primary-button" id="doneMongoBtn">Done</button></footer>
+    </section>
+  </div>
   <div id="confettiBurst" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" hidden></div>
   <script>
@@ -573,6 +613,18 @@
       $("#kpiApproved").textContent = String(counts.approve || 0);
       $("#kpiRejected").textContent = String(counts.reject || 0);
       $("#kpiNeedsInfo").textContent = String(counts.needs_more_info || 0);
+      const summary = state.evalSummary;
+      if (summary && summary.labelled > 0 && summary.accuracy !== null && summary.accuracy !== undefined) {
+        const pct = (summary.accuracy * 100).toFixed(1) + "%";
+        $("#kpiAccuracy").textContent = pct;
+        $("#kpiAccuracyLabel").textContent = `Accuracy (${summary.correct}/${summary.labelled})`;
+      } else if (summary && summary.total > 0) {
+        $("#kpiAccuracy").textContent = `${summary.total}`;
+        $("#kpiAccuracyLabel").textContent = "Unlabelled batch";
+      } else {
+        $("#kpiAccuracy").textContent = "—";
+        $("#kpiAccuracyLabel").textContent = "Accuracy";
+      }
       document.querySelectorAll(".kpi-pill").forEach((button) => button.classList.toggle("active", button.dataset.kpi === state.filter));
     }
     function renderQueue() {
@@ -764,6 +816,7 @@
         const data = await response.json();
         state.claims = Array.isArray(data.claims) && data.claims.length ? data.claims : FALLBACK_CLAIMS;
         state.policy = data.policy || FALLBACK_POLICY;
+        state.evalSummary = data.eval_summary || null;
         state.online = true;
         $("#connectionStatus").textContent = "Local server";
         $("#connectionStatus").classList.add("online");
@@ -775,13 +828,99 @@
       renderQueue();
       if (state.claims.length) renderClaim(state.claims[0]);
       document.querySelectorAll(".filter-button").forEach((button) => button.addEventListener("click", () => setFilter(button.dataset.filter)));
-      document.querySelectorAll(".kpi-pill").forEach((button) => button.addEventListener("click", () => setFilter(button.dataset.kpi)));
+      document.querySelectorAll(".kpi-pill[data-kpi]").forEach((button) => button.addEventListener("click", () => setFilter(button.dataset.kpi)));
       $("#openDrawer").addEventListener("click", openDrawer);
       $("#closeDrawer").addEventListener("click", closeDrawer);
       $("#drawerScrim").addEventListener("click", (event) => { if (event.target === $("#drawerScrim")) closeDrawer(); });
       $("#liveForm").addEventListener("submit", evaluateLive);
       $("#loadSelected").addEventListener("click", () => { const claim = state.selected; if (!claim) return; $("#liveText").value = claim.raw_text || ""; $("#liveGrade").value = claim.grade || "G3"; $("#livePurpose").value = claim.trip_purpose || "Business"; $("#liveDate").value = claim.bill_date || ""; $("#liveAmount").value = claim.amount ?? ""; });
       document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("#drawerScrim").hidden) closeDrawer(); });
+
+      // Drag & drop / upload dataset + CSV export
+      const dropZone = $("#dropZone");
+      const datasetInput = $("#datasetInput");
+      async function handleDatasetFile(file) {
+        if (!file) return;
+        $("#dropZoneText").textContent = `Evaluating ${file.name}…`;
+        try {
+          const text = await file.text();
+          let parsed;
+          if (file.name.endsWith(".jsonl")) {
+            parsed = text.split(/\r?\n/).filter((l) => l.trim()).map((l) => JSON.parse(l));
+          } else {
+            const raw = JSON.parse(text);
+            parsed = Array.isArray(raw) ? raw : (raw.claims || []);
+          }
+          const resp = await fetch("/api/evaluate-batch", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ claims: parsed }),
+          });
+          if (!resp.ok) throw new Error((await resp.json()).error || `Failed (${resp.status})`);
+          const batch = await resp.json();
+          state.claims = batch.claims || [];
+          state.devClaims = state.claims.slice();
+          state.devCount = state.claims.length;
+          state.evalSummary = { total: batch.total, labelled: batch.labelled, correct: batch.correct, accuracy: batch.accuracy, error_buckets: batch.error_buckets };
+          state.filter = "all";
+          renderQueue();
+          if (state.claims.length) renderClaim(state.claims[0]);
+          const accMsg = batch.accuracy !== null && batch.accuracy !== undefined ? `Accuracy: ${(batch.accuracy * 100).toFixed(1)}%` : "Unlabelled batch evaluated";
+          $("#dropZoneText").textContent = `${file.name} (${batch.total} claims)`;
+          toast(`${file.name} loaded — ${accMsg}`);
+        } catch (err) {
+          $("#dropZoneText").textContent = "Drop JSON / JSONL dataset here or click to upload";
+          toast(`Dataset error: ${err.message}`);
+        }
+      }
+      dropZone.addEventListener("click", () => datasetInput.click());
+      dropZone.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); datasetInput.click(); } });
+      datasetInput.addEventListener("change", (e) => handleDatasetFile(e.target.files?.[0]));
+      dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
+      dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+      dropZone.addEventListener("drop", (e) => { e.preventDefault(); dropZone.classList.remove("dragover"); handleDatasetFile(e.dataTransfer?.files?.[0]); });
+      $("#downloadCsvBtn").addEventListener("click", () => {
+        const rows = [["claim_id", "decision", "rule_number"]];
+        for (const c of state.claims) rows.push([c.claim_id || "", claimVerdict(c), c.rule_number || "Rule 1"]);
+        const csv = rows.map((r) => r.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "predictions.csv";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast(`Downloaded predictions.csv (${state.claims.length} rows)`);
+      });
+
+      // MongoDB Essentials Drawer
+      async function loadMongoEssentials() {
+        $("#mongoModePill").textContent = "Loading…";
+        try {
+          const resp = await fetch("/api/mongo-essentials", { cache: "no-store" });
+          if (!resp.ok) throw new Error((await resp.json()).error || `Failed (${resp.status})`);
+          const info = await resp.json();
+          const pill = $("#mongoModePill");
+          pill.textContent = `${info.mode.toUpperCase()} · ${info.database}`;
+          pill.className = `pill ${info.mode === "live" ? "good" : "warn"}`;
+          $("#mongoClaimsCount").textContent = String(info.collections?.claims ?? 0);
+          $("#mongoAuditsCount").textContent = String(info.collections?.decision_audits ?? 0);
+          $("#mongoIndexes").innerHTML = (info.indexes || []).map((idx) => `<span class="pill good">${escapeHTML(idx)}</span>`).join("") || `<span class="pill">None</span>`;
+          $("#mongoExplain").textContent = Object.keys(info.explain_summary || {}).length ? JSON.stringify(info.explain_summary, null, 2) : "Run with live MongoDB & seeded data to inspect explain().";
+          $("#mongoSamples").textContent = (info.sample_claims || []).length ? JSON.stringify(info.sample_claims, null, 2) : "No documents in claims collection yet.";
+        } catch (err) {
+          $("#mongoModePill").textContent = "Error";
+          $("#mongoModePill").className = "pill bad";
+          $("#mongoExplain").textContent = err.message;
+        }
+      }
+      function openMongoDrawer() { $("#mongoScrim").hidden = false; loadMongoEssentials(); }
+      function closeMongoDrawer() { $("#mongoScrim").hidden = true; $("#openMongoDrawer").focus(); }
+      $("#openMongoDrawer").addEventListener("click", openMongoDrawer);
+      $("#closeMongoDrawer").addEventListener("click", closeMongoDrawer);
+      $("#doneMongoBtn").addEventListener("click", closeMongoDrawer);
+      $("#refreshMongoBtn").addEventListener("click", loadMongoEssentials);
+      $("#mongoScrim").addEventListener("click", (e) => { if (e.target === $("#mongoScrim")) closeMongoDrawer(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#mongoScrim").hidden) closeMongoDrawer(); });
     }
     boot();
   </script>

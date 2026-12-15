@@ -3,6 +3,11 @@ import csv
 import json
 from pathlib import Path
 from typing import List, Dict, Any, Optional
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 from src.rag_policy import PolicyRAG
 from src.decide import decide_claim
 
@@ -32,18 +37,43 @@ def evaluate_dataset(
     correct = 0
     error_buckets: Dict[str, int] = {}
 
-    for item in dataset:
+    seen_bills: set = set()
+    meal_totals: Dict[tuple, float] = {}
+    meal_counts: Dict[tuple, int] = {}
+
+    total_items = len(dataset)
+    for idx, item in enumerate(dataset, start=1):
         claim = item.get("claim", item)
-        sql_check = item.get("sql_check", {
-            "is_duplicate": False,
-            "duplicate_bill_id": None,
-            "daily_meal_total": 0.0,
-            "prior_claims_count": 0,
-        })
+        if "sql_check" in item:
+            sql_check = item["sql_check"]
+        else:
+            emp_id = claim.get("employee_id")
+            b_num = claim.get("bill_number")
+            b_date = claim.get("bill_date")
+            amt = claim.get("amount")
+            cat = str(claim.get("category") or "").lower()
+            bill_key = (emp_id, b_num, b_date, amt)
+            is_dup = bool(b_num and b_date and amt is not None and bill_key in seen_bills)
+            if b_num and b_date and amt is not None:
+                seen_bills.add(bill_key)
+            meal_key = (emp_id, b_date)
+            prior_meal = meal_totals.get(meal_key, 0.0)
+            prior_cnt = meal_counts.get(meal_key, 0)
+            if not is_dup and "meal" in cat and amt is not None and b_date:
+                meal_totals[meal_key] = prior_meal + float(amt)
+                meal_counts[meal_key] = prior_cnt + 1
+            sql_check = {
+                "is_duplicate": is_dup,
+                "duplicate_bill_id": b_num if is_dup else None,
+                "daily_meal_total": prior_meal,
+                "prior_claims_count": prior_cnt,
+            }
         result = decide_claim(claim, sql_check, rag=rag, policy_path=policy_path)
         predictions.append(result)
+        if output_csv:
+            print(f"[{idx}/{total_items}] {result['claim_id']} -> {result['decision']} ({result['rule_number']})", flush=True)
 
-        gold = item.get("label") or item.get("expected_decision")
+        gold = item.get("label") or item.get("expected_decision") or item.get("decision")
         if gold:
             total_labelled += 1
             if result["decision"] == gold:

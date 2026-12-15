@@ -16,10 +16,13 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC_DIR = ROOT / "static"
 DATA_FILE = ROOT / "data" / "dev.json"
 POLICY_FILE = ROOT / "policy" / "policy_v1.md"
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 import baseline as baseline_module  # noqa: E402
+import evaluate as evaluate_module  # noqa: E402
 import extract as extract_module  # noqa: E402
+from db import queries as db_queries  # noqa: E402
 
 
 def load_dev_claims() -> list[dict[str, Any]]:
@@ -282,6 +285,85 @@ def evaluate_live(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def evaluate_batch_claims(claims: list[dict[str, Any]], fast_offline: bool = False) -> dict[str, Any]:
+    import os
+    prev_key = os.environ.get("GROQ_API_KEY")
+    if fast_offline:
+        os.environ["GROQ_API_KEY"] = ""
+    try:
+        report = evaluate_module.evaluate_dataset(claims, policy_path=str(POLICY_FILE), output_csv=None)
+    finally:
+        if fast_offline:
+            if prev_key is None:
+                os.environ.pop("GROQ_API_KEY", None)
+            else:
+                os.environ["GROQ_API_KEY"] = prev_key
+    enriched: list[dict[str, Any]] = []
+    for item, pred in zip(claims, report["predictions"]):
+        base = dict(item.get("claim", item))
+        gold = item.get("label") or item.get("expected_decision") or item.get("decision")
+        if gold:
+            base["expected_decision"] = gold
+        base["decision"] = pred["decision"]
+        base["rule_number"] = pred["rule_number"]
+        base["reason"] = pred["reason"]
+        enriched.append(base)
+    return {
+        "total": report["total"],
+        "labelled": report["labelled"],
+        "correct": report["correct"],
+        "accuracy": report["accuracy"],
+        "error_buckets": report["error_buckets"],
+        "claims": enriched,
+    }
+
+
+def _sanitize_doc(doc: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in doc.items():
+        out[k] = str(v) if k == "_id" else v
+    return out
+
+
+def get_mongo_essentials() -> dict[str, Any]:
+    import os
+    try:
+        from dotenv import load_dotenv
+        load_dotenv()
+    except ImportError:
+        pass
+    use_mock = os.environ.get("USE_MOCK_DB", "false").strip().lower() in {"1", "true", "yes"}
+    db = db_queries.get_db(use_mock=use_mock)
+    claims_count = db["claims"].count_documents({})
+    audits_count = db["decision_audits"].count_documents({})
+    indexes = list(db["claims"].index_information().keys())
+    sample_claims = [_sanitize_doc(d) for d in db["claims"].find().sort("_id", -1).limit(3)]
+    sample_audits = [_sanitize_doc(d) for d in db["decision_audits"].find().sort("_id", -1).limit(3)]
+    explain_summary: dict[str, Any] = {}
+    if not use_mock and claims_count > 0:
+        try:
+            exp = db["claims"].find({"employee_id": "E001"}).explain()
+            stats = exp.get("executionStats", {})
+            stage = exp.get("queryPlanner", {}).get("winningPlan", {}).get("inputStage", {}).get("stage") or exp.get("queryPlanner", {}).get("winningPlan", {}).get("stage")
+            explain_summary = {
+                "stage": stage or "unknown",
+                "executionTimeMillis": stats.get("executionTimeMillis"),
+                "totalDocsExamined": stats.get("totalDocsExamined"),
+                "nReturned": stats.get("nReturned"),
+            }
+        except Exception as err:
+            explain_summary = {"error": str(err)}
+    return {
+        "mode": "mongomock" if use_mock else "live",
+        "database": db.name,
+        "collections": {"claims": claims_count, "decision_audits": audits_count},
+        "indexes": indexes,
+        "explain_summary": explain_summary,
+        "sample_claims": sample_claims,
+        "sample_audits": sample_audits,
+    }
+
+
 class WorkbenchHandler(BaseHTTPRequestHandler):
     server_version = "ExpenseAuditWorkbench/1.0"
 
@@ -296,9 +378,27 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
+        if path == "/api/mongo-essentials":
+            try:
+                self._send_json(get_mongo_essentials())
+            except Exception as error:
+                self._send_json({"error": str(error)}, 500)
+            return
         if path == "/api/dev-claims":
             try:
-                self._send_json({"claims": load_dev_claims(), "policy": load_policy()})
+                dev_claims = load_dev_claims()
+                batch = evaluate_batch_claims(dev_claims, fast_offline=True)
+                self._send_json({
+                    "claims": batch["claims"],
+                    "policy": load_policy(),
+                    "eval_summary": {
+                        "total": batch["total"],
+                        "labelled": batch["labelled"],
+                        "correct": batch["correct"],
+                        "accuracy": batch["accuracy"],
+                        "error_buckets": batch["error_buckets"],
+                    },
+                })
             except (OSError, json.JSONDecodeError) as error:
                 self._send_json({"error": str(error)}, 500)
             return
@@ -318,16 +418,24 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         self.send_error(404)
 
     def do_POST(self) -> None:  # noqa: N802
-        if urlparse(self.path).path != "/api/evaluate-live":
+        path = urlparse(self.path).path
+        if path not in {"/api/evaluate-live", "/api/evaluate-batch"}:
             self.send_error(404)
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if length <= 0 or length > 120_000:
-                self._send_json({"error": "Request body must be between 1 byte and 120 KB."}, 413)
+            max_bytes = 5_000_000 if path == "/api/evaluate-batch" else 120_000
+            if length <= 0 or length > max_bytes:
+                self._send_json({"error": f"Request body must be between 1 byte and {max_bytes // 1000} KB."}, 413)
                 return
             payload = json.loads(self.rfile.read(length))
-            self._send_json(evaluate_live(payload))
+            if path == "/api/evaluate-batch":
+                claims = payload.get("claims") if isinstance(payload, dict) else payload
+                if not isinstance(claims, list):
+                    raise ValueError("Expected a JSON list of claims or {'claims': [...]}.")
+                self._send_json(evaluate_batch_claims(claims))
+            else:
+                self._send_json(evaluate_live(payload))
         except (json.JSONDecodeError, TypeError, ValueError) as error:
             self._send_json({"error": f"Invalid evaluation request: {error}"}, 400)
         except Exception as error:
