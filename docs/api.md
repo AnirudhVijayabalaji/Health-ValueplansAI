@@ -2,6 +2,10 @@
 
 Interactive OpenAPI docs are served automatically by FastAPI at `/docs` (Swagger UI) and `/openapi.json`.
 
+## Why FastAPI (over Flask or Django)
+- **vs. Flask**: FastAPI enforces the frozen M1/M2/M3 Pydantic schemas (`ExtractedClaim`, `SqlCheckResult`, `DecisionResult`) directly on request/response payloads and auto-generates `/docs` and `/openapi.json` without manual Marshmallow/Swagger wiring.
+- **vs. Django / DRF**: The service only exposes three lean API endpoints (`/health`, `/version`, `/evaluate`) with no UI or SQL ORM needed, so Django would add unnecessary boilerplate when persistence is handled directly by MongoDB (`pymongo`).
+
 ## Endpoints
 
 ### `GET /health`
