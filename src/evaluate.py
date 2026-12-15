@@ -25,13 +25,14 @@ def evaluate_dataset(
     dataset: List[Dict[str, Any]],
     policy_path: str = "policy/policy_v1.md",
     output_csv: Optional[str | Path] = "data/predictions.csv",
+    rag: Optional[PolicyRAG] = None,
 ) -> Dict[str, Any]:
     """
     Runs the M3 decision engine over any labelled OR unlabelled dataset.
     - If 'label' / 'expected_decision' is present, computes accuracy and error buckets.
     - Always writes predictions to output_csv (claim_id, decision, rule_number).
     """
-    rag = PolicyRAG(policy_path)
+    rag = rag or PolicyRAG(policy_path)
     predictions: List[Dict[str, str]] = []
     total_labelled = 0
     correct = 0

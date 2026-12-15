@@ -96,3 +96,14 @@ def test_unlabelled_dataset_pipeline(tmp_path):
     assert report["predictions"][0]["decision"] == "approve"
     assert report["predictions"][1]["decision"] == "reject"
     assert out_csv.exists()
+
+
+def test_policy_rag_from_text():
+    custom_policy = (
+        "## Rule 1: Standard Meals\nMeals up to 800 INR allowed.\n\n"
+        "## Rule 8: Kickoff Airport Cab\nAirport cabs require boarding pass.\n"
+    )
+    rag = PolicyRAG.from_text(custom_policy)
+    assert "Rule 8" in rag.valid_rule_numbers()
+    results = rag.retrieve("airport cab boarding pass", top_k=1)
+    assert results[0]["rule_number"] == "Rule 8"

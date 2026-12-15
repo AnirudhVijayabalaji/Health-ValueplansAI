@@ -443,6 +443,11 @@
         <div class="kpi-pill accuracy-pill" id="kpiAccuracyPill" title="Decision accuracy on labelled claims"><span class="kpi-count" id="kpiAccuracy">—</span><span class="kpi-label" id="kpiAccuracyLabel">Accuracy</span></div>
       </div>
       <div class="drop-actions">
+        <div class="drop-zone" id="policyDropZone" role="button" tabindex="0" aria-label="Drop policy markdown, text, or PDF file here">
+          <span aria-hidden="true">📜</span>
+          <span id="policyDropText">Drop Policy (.md / .txt / .pdf)</span>
+          <input type="file" id="policyInput" accept=".md,.txt,.pdf" hidden>
+        </div>
         <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Drop unlabelled or labelled JSON/JSONL dataset here">
           <span aria-hidden="true">📂</span>
           <span id="dropZoneText">Drop JSON / JSONL dataset here or click to upload</span>
@@ -835,6 +840,60 @@
       $("#liveForm").addEventListener("submit", evaluateLive);
       $("#loadSelected").addEventListener("click", () => { const claim = state.selected; if (!claim) return; $("#liveText").value = claim.raw_text || ""; $("#liveGrade").value = claim.grade || "G3"; $("#livePurpose").value = claim.trip_purpose || "Business"; $("#liveDate").value = claim.bill_date || ""; $("#liveAmount").value = claim.amount ?? ""; });
       document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("#drawerScrim").hidden) closeDrawer(); });
+
+      // Drag & drop / upload policy (.md, .txt, .pdf)
+      const policyDropZone = $("#policyDropZone");
+      const policyInput = $("#policyInput");
+      async function handlePolicyFile(file) {
+        if (!file) return;
+        $("#policyDropText").textContent = `Loading ${file.name}…`;
+        try {
+          let payload;
+          if (file.name.toLowerCase().endsWith(".pdf")) {
+            const buf = await file.arrayBuffer();
+            const bytes = new Uint8Array(buf);
+            let binary = "";
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            payload = { filename: file.name, pdf_base64: btoa(binary) };
+          } else {
+            payload = { filename: file.name, content: await file.text() };
+          }
+          const resp = await fetch("/api/upload-policy", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!resp.ok) throw new Error((await resp.json()).detail || (await resp.json()).error || `Failed (${resp.status})`);
+          const res = await resp.json();
+          state.policy = res.policy || state.policy;
+          $("#policyDropText").textContent = `${res.filename} (${res.rule_count} rules)`;
+          toast(`Policy updated: ${res.rule_count} rules loaded. Re-evaluating claims…`);
+          if (state.claims.length) {
+            const reResp = await fetch("/api/evaluate-batch", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ claims: state.claims }),
+            });
+            if (reResp.ok) {
+              const batch = await reResp.json();
+              state.claims = batch.claims || state.claims;
+              state.devClaims = state.claims.slice();
+              state.evalSummary = { total: batch.total, labelled: batch.labelled, correct: batch.correct, accuracy: batch.accuracy, error_buckets: batch.error_buckets };
+              renderQueue();
+              if (state.claims.length) renderClaim(state.claims[0]);
+            }
+          }
+        } catch (err) {
+          $("#policyDropText").textContent = "Drop Policy (.md / .txt / .pdf)";
+          toast(`Policy upload error: ${err.message}`);
+        }
+      }
+      policyDropZone.addEventListener("click", () => policyInput.click());
+      policyDropZone.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); policyInput.click(); } });
+      policyInput.addEventListener("change", (e) => handlePolicyFile(e.target.files?.[0]));
+      policyDropZone.addEventListener("dragover", (e) => { e.preventDefault(); policyDropZone.classList.add("dragover"); });
+      policyDropZone.addEventListener("dragleave", () => policyDropZone.classList.remove("dragover"));
+      policyDropZone.addEventListener("drop", (e) => { e.preventDefault(); policyDropZone.classList.remove("dragover"); handlePolicyFile(e.dataTransfer?.files?.[0]); });
 
       // Drag & drop / upload dataset + CSV export
       const dropZone = $("#dropZone");

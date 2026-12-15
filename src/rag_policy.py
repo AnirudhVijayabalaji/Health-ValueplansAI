@@ -13,17 +13,15 @@ class PolicyRule:
     text: str
 
 
-def load_and_chunk_policy(policy_path: str | Path) -> List[PolicyRule]:
+def parse_policy_text(content: str) -> List[PolicyRule]:
     """
-    Parses a numbered policy markdown file (e.g. '## Rule 1: Title')
+    Parses numbered policy text (e.g. '## Rule 1: Title' or '## R1. Title')
     into structured PolicyRule chunks preserving exact rule_number.
     """
-    path = Path(policy_path)
-    if not path.exists():
-        raise FileNotFoundError(f"Policy file not found: {policy_path}")
-
-    content = path.read_text(encoding="utf-8")
-    pattern = re.compile(r"^##\s+Rule\s+(\d+(?:\.\d+)?)\s*:\s*(.+)$", re.MULTILINE)
+    pattern = re.compile(
+        r"^(?:#{1,3}\s*)?(?:Rule|R)\s*(\d+(?:\.\d+)?)\s*[:.]\s*(.+)$",
+        re.MULTILINE | re.IGNORECASE,
+    )
     matches = list(pattern.finditer(content))
 
     rules: List[PolicyRule] = []
@@ -38,6 +36,18 @@ def load_and_chunk_policy(policy_path: str | Path) -> List[PolicyRule]:
     return rules
 
 
+def load_and_chunk_policy(policy_path: str | Path) -> List[PolicyRule]:
+    """
+    Parses a numbered policy markdown file (e.g. '## Rule 1: Title')
+    into structured PolicyRule chunks preserving exact rule_number.
+    """
+    path = Path(policy_path)
+    if not path.exists():
+        raise FileNotFoundError(f"Policy file not found: {policy_path}")
+
+    return parse_policy_text(path.read_text(encoding="utf-8"))
+
+
 def _tokenize(text: str) -> List[str]:
     return re.findall(r"[a-z0-9_]+", text.lower())
 
@@ -48,8 +58,12 @@ class PolicyRAG:
     Designed for fast, deterministic, high-recall rule citation.
     """
 
-    def __init__(self, policy_path: str | Path = "policy/policy_v1.md"):
-        self.rules = load_and_chunk_policy(policy_path)
+    def __init__(
+        self,
+        policy_path: str | Path = "policy/policy_v1.md",
+        rules: Optional[List[PolicyRule]] = None,
+    ):
+        self.rules = rules if rules is not None else load_and_chunk_policy(policy_path)
         self.docs_tokens = [_tokenize(f"{r.rule_number} {r.title} {r.text}") for r in self.rules]
         self.N = len(self.docs_tokens)
         self.avgdl = sum(len(d) for d in self.docs_tokens) / max(1, self.N)
@@ -59,6 +73,11 @@ class PolicyRAG:
         for tokens in self.docs_tokens:
             for term in set(tokens):
                 self.df[term] += 1
+
+    @classmethod
+    def from_text(cls, content: str) -> "PolicyRAG":
+        """Build a PolicyRAG retriever directly from raw policy markdown/text."""
+        return cls(rules=parse_policy_text(content))
 
     def _bm25_score(self, query_tokens: List[str], doc_idx: int, k1: float = 1.5, b: float = 0.75) -> float:
         doc = self.docs_tokens[doc_idx]

@@ -22,7 +22,11 @@ sys.path.insert(0, str(ROOT / "src"))
 import baseline as baseline_module  # noqa: E402
 import evaluate as evaluate_module  # noqa: E402
 import extract as extract_module  # noqa: E402
+import rag_policy as rag_policy_module  # noqa: E402
 from db import queries as db_queries  # noqa: E402
+
+ACTIVE_POLICY_NAME: str = POLICY_FILE.name
+ACTIVE_POLICY_TEXT: str | None = None
 
 
 def load_dev_claims() -> list[dict[str, Any]]:
@@ -31,7 +35,43 @@ def load_dev_claims() -> list[dict[str, Any]]:
 
 
 def load_policy() -> str:
-    return POLICY_FILE.read_text(encoding="utf-8")
+    return ACTIVE_POLICY_TEXT if ACTIVE_POLICY_TEXT is not None else POLICY_FILE.read_text(encoding="utf-8")
+
+
+def get_active_rag() -> rag_policy_module.PolicyRAG:
+    return rag_policy_module.PolicyRAG.from_text(load_policy())
+
+
+def upload_policy(payload: dict[str, Any]) -> dict[str, Any]:
+    global ACTIVE_POLICY_NAME, ACTIVE_POLICY_TEXT
+    filename = str(payload.get("filename") or "uploaded_policy.md")
+    if payload.get("pdf_base64"):
+        import base64
+        try:
+            import fitz  # type: ignore
+        except ImportError as exc:
+            raise ValueError("PDF policy upload requires 'pymupdf' (fitz). Upload a .md or .txt file instead.") from exc
+        pdf_bytes = base64.b64decode(payload["pdf_base64"])
+        with fitz.open(stream=pdf_bytes, filetype="pdf") as doc:
+            content = "\n".join(page.get_text() for page in doc)
+    else:
+        content = str(payload.get("content") or "").strip()
+
+    if not content:
+        raise ValueError("Uploaded policy file is empty.")
+
+    rag = rag_policy_module.PolicyRAG.from_text(content)
+    if not rag.rules:
+        raise ValueError("No numbered rules found. Use headings like '## Rule 1: Title' or '## R1. Title'.")
+
+    ACTIVE_POLICY_NAME = filename
+    ACTIVE_POLICY_TEXT = content
+    return {
+        "filename": filename,
+        "rule_count": len(rag.rules),
+        "rules": [{"rule_number": r.rule_number, "title": r.title} for r in rag.rules],
+        "policy": content,
+    }
 
 
 def _to_dict(value: Any) -> dict[str, Any]:
@@ -291,7 +331,12 @@ def evaluate_batch_claims(claims: list[dict[str, Any]], fast_offline: bool = Fal
     if fast_offline:
         os.environ["GROQ_API_KEY"] = ""
     try:
-        report = evaluate_module.evaluate_dataset(claims, policy_path=str(POLICY_FILE), output_csv=None)
+        report = evaluate_module.evaluate_dataset(
+            claims,
+            policy_path=str(POLICY_FILE),
+            output_csv=None,
+            rag=get_active_rag(),
+        )
     finally:
         if fast_offline:
             if prev_key is None:
@@ -419,17 +464,19 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
-        if path not in {"/api/evaluate-live", "/api/evaluate-batch"}:
+        if path not in {"/api/evaluate-live", "/api/evaluate-batch", "/api/upload-policy"}:
             self.send_error(404)
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            max_bytes = 5_000_000 if path == "/api/evaluate-batch" else 120_000
+            max_bytes = 5_000_000 if path in {"/api/evaluate-batch", "/api/upload-policy"} else 120_000
             if length <= 0 or length > max_bytes:
                 self._send_json({"error": f"Request body must be between 1 byte and {max_bytes // 1000} KB."}, 413)
                 return
             payload = json.loads(self.rfile.read(length))
-            if path == "/api/evaluate-batch":
+            if path == "/api/upload-policy":
+                self._send_json(upload_policy(payload))
+            elif path == "/api/evaluate-batch":
                 claims = payload.get("claims") if isinstance(payload, dict) else payload
                 if not isinstance(claims, list):
                     raise ValueError("Expected a JSON list of claims or {'claims': [...]}.")

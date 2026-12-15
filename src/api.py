@@ -213,6 +213,15 @@ def api_evaluate_batch(payload: Any = Body(...)) -> dict[str, Any]:
     return evaluate_batch_claims(claims)
 
 
+@app.post("/api/upload-policy", include_in_schema=False)
+def api_upload_policy(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    from src.ui_server import upload_policy
+    try:
+        return upload_policy(payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 @app.get("/api/mongo-essentials", include_in_schema=False)
 def api_mongo_essentials() -> dict[str, Any]:
     from src.ui_server import get_mongo_essentials
