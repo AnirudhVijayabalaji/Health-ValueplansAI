@@ -1,6 +1,7 @@
 # Expense Claim Checker (Track A: LLM / RAG)
 
-> **Live Deployment (Render):** _Add your live Render URL here (check `/health` and `/version` for the latest pre-freeze commit)_
+> **Live Deployment (Render):** **[https://your-render-app.onrender.com](https://your-render-app.onrender.com)** *(replace with your live Render URL)*
+> * **Workbench UI:** `/` · **Swagger API:** `/docs` · **Health:** `/health` · **Version (SHA + Model):** `/version`
 
 ### Team Contribution Split
 | Member | Role & Ownership | Contribution |
@@ -12,6 +13,33 @@
 An end-to-end, production-grade expense claim auditor (`extract_claim() -> check_and_record_bill() -> decide_claim() -> save_decision_audit()`) built with **FastAPI**, **MongoDB**, **Okapi BM25 Policy RAG**, and **Groq (`openai/gpt-oss-120b` / `20b` fallback)**, plus an interactive **Audit Workbench UI** at `/`.
 
 ---
+
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph Input["1. Ingestion & Extraction (M1)"]
+        A["Raw Bill / Claim Form"] --> B["src/extract.py (Regex + LLM + Missing Fields)"]
+    end
+
+    subgraph DataLayer["2. MongoDB Data Layer (M2)"]
+        B --> C["Unique Composite Index: (vendor, bill_number, bill_date, amount)"]
+        C --> D["Aggregation Pipeline: Employee-Day Meal Total"]
+    end
+
+    subgraph DecisionEngine["3. Policy RAG & Neuro-Symbolic Decision (M3)"]
+        D --> E["src/rag_policy.py (Okapi BM25 Numbered-Rule Retriever)"]
+        E --> F["src/decide.py (Tier 1 Deterministic Guardrails)"]
+        F -->|Semantic / Ambiguous| G["Groq LLM (openai/gpt-oss-120b -> 20b fallback)"]
+        F -->|Deterministic Match| H["DecisionResult (approve / reject / needs_more_info)"]
+        G --> H
+    end
+
+    subgraph Serving["4. Audit, Serving & UI (M2 + M3)"]
+        H --> I["save_decision_audit() -> MongoDB claims + decision_audits"]
+        H --> J["FastAPI (/evaluate, /health, /version) & Workbench UI (/)"]
+    end
+```
 
 ## Approach
 1. **Level 1 Extraction (`src/extract.py`):** Parses raw bill text into a Pydantic `ExtractedClaim` (`vendor`, `bill_date`, `bill_number`, `amount`, `category`, `gst_number`, `missing_fields`) with regex fallback.
